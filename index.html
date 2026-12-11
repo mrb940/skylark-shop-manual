@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#cfe8df">
+<title>1965 Skylark Shop Manual</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Skylark Manual">
+<meta name="claude:search" content="A phone lookup app for the 1965 Buick Special and Skylark chassis service manual and the 1965 Fisher Body service manual. Search every page, browse by group, read a quick sheet of torque values, capacities and tune-up specs, or ask a question in plain English and get the answer with page numbers. Friendly 1960s brochure look in mint, coral and a golden sunburst behind an outline of a 1965 coupe, with soft rounded cards and a thumb-reach tab bar at the bottom; each result opens the scanned factory page. Keeps the manual on the phone for use with no signal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: everyday tool for the garage, quick and friendly, used one-handed with greasy thumbs.
+   IDEA: a 1965 dealer brochure: mint paper, coral and a golden sunburst, rounded friendly lettering.
+   PICTURE: the scanned factory page, opened full-screen from every result; the coupe outline on a sunburst heads the home screen.
+   COLOUR: mint ground, deep green ink, coral for actions, mustard for the selected tab and sunburst; one fixed palette, also in dark mode.
+   TYPE: Outfit throughout, heavy and tight for titles.
+   LAYOUT: title and sunburst on the mint ground, floating search card, white cards below, tab bar fixed at the bottom for thumbs. */
+:root{color-scheme:light;
+ --bg:#cfe8df;--ink:#0f2f2c;--mute:#48635f;
+ --card:#ffffff;--line:#e1ece8;--soft:#e4f3ee;
+ --red:#d0442f;--redink:#fff;--redtext:#c2402e;--sun:#f4b73a;--sunink:#3b2600;
+ --tile:#0f2f2c;--tileink:#fff;
+ --chipbg:#ffffff;--hl:#ffe58a;
+ --r:24px;--rs:16px}
+:root,:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-weight:700;letter-spacing:-.015em}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+::selection{background:var(--sun);color:var(--sunink)}
+input,textarea{caret-color:var(--red)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hd{position:relative;overflow:hidden;color:var(--ink);background:var(--bg);padding:calc(env(safe-area-inset-top) + 14px) max(5vw,16px) 14px}
+.hd .in{max-width:860px;margin:0 auto;position:relative}
+.yr{display:inline-block;font:700 13px/1 Outfit,sans-serif;padding:6px 10px;border-radius:99px;background:var(--sun);color:var(--sunink);vertical-align:middle}
+.hd h1{margin:0;font-size:20px;line-height:1.05;display:inline;vertical-align:middle;margin-left:8px}
+.hd br{display:none}
+.car{position:absolute;right:-24px;top:calc(env(safe-area-inset-top) + 26px);width:210px;pointer-events:none;display:none}
+.hd .in>*{position:relative;z-index:1}
+.hd>.car{position:absolute;z-index:1}
+.sun{position:absolute;right:-90px;top:-30px;width:270px;height:140px;background:var(--sun);border-radius:50%/60% 60% 40% 40%;transform:rotate(-12deg);display:none;z-index:0}
+body.home .sun{display:block}
+.car path,.car circle{fill:none;stroke:#0f2f2c;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+body.home .hd{padding-top:calc(env(safe-area-inset-top) + 30px);padding-bottom:24px}
+body.home .hd h1{display:block;margin:12px 0 0;font-size:clamp(34px,9.5vw,46px);line-height:1;font-weight:800;letter-spacing:-.025em}
+body.home .hd br{display:inline}
+body.home .yr{font-size:26px;padding:12px 20px}
+body.home .car{display:block}
+@media(min-width:620px){.car{width:260px;right:12px}.sun{right:-40px;width:330px;height:160px}}
+main{max-width:calc(860px + 2*max(5vw,16px));margin:0 auto;padding:6px max(5vw,16px) calc(110px + env(safe-area-inset-bottom))}
+.view[hidden]{display:none}
+.vh{font-size:28px;margin:4px 0 6px;line-height:1.1}
+.lede{color:var(--mute);margin:0 0 14px;max-width:62ch}
+.note{color:var(--mute);font-size:14px}
+/* bottom tab bar */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-right))}
+.tab{flex:1;max-width:160px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;justify-content:center;font-size:13px;font-weight:600;color:var(--mute)}
+.tab i{display:grid;place-items:center;width:60px;height:32px;border-radius:99px;transition:background .2s}
+.tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tab[aria-selected=true]{color:var(--ink)}
+.tab[aria-selected=true] i{background:var(--sun);color:var(--sunink)}
+/* shared list rows */
+.res{list-style:none;margin:0;padding:0;background:var(--card);border:0;border-radius:var(--r);overflow:hidden}
+.res:empty{display:none}
+.res li+li{border-top:1px solid var(--line)}
+.res li.note{padding:14px 16px}
+.res button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;min-height:72px}
+.res button:active{background:var(--soft)}
+.pg{flex:none;width:58px;min-height:54px;border-radius:var(--rs);display:grid;place-content:center;text-align:center;background:var(--tile);color:var(--tileink);font:700 16px/1.05 Outfit,sans-serif;padding:6px 2px}
+.pg.b{background:var(--red);color:var(--redink)}
+.pg small{display:block;font:500 10.5px Outfit,sans-serif;opacity:.85;margin-top:3px}
+.rb{flex:1}
+.rt{font-weight:650;line-height:1.25}
+.rs{color:var(--mute);font-size:14.5px;margin-top:3px;overflow-wrap:anywhere;line-height:1.4}
+.chev{flex:none;width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
+.chip{min-height:42px;border-radius:99px;background:var(--chipbg);color:var(--ink);padding:8px 16px;font-size:15px;font-weight:500}
+.chip:active{filter:brightness(.95)}
+@media(hover:hover){.res button:hover,.plist button:hover,summary:hover{background:color-mix(in srgb,var(--soft) 55%,var(--card))}
+ .chip:hover,.pref:hover{background:var(--soft)}.seg .chip:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--card) 50%,transparent);color:var(--ink)}
+ .tab:hover{color:var(--ink)}.tab:not([aria-selected=true]):hover i{background:var(--soft)}
+ .ib:not(:disabled):not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--soft) 92%,var(--ink) 8%)}#vclose:hover{background:var(--soft)}
+ .go:not(:disabled):hover,.mic:not(.x):hover{background:color-mix(in srgb,var(--red) 88%,#000)}.mic.x:hover{background:color-mix(in srgb,var(--soft) 90%,var(--ink) 10%)}}
+.chip,.res button,.plist button,summary,.ib,.go,.mic{transition:background-color .15s ease-out}
+</style>
+<header class="hd">
+  <span class="sun" aria-hidden="true"></span><svg class="car" viewBox="0 0 396 118" aria-hidden="true"><g transform="translate(-72 -150)"><path d="M 79 200 C 79.5 195.5, 82 193.2, 90 192.2 C 120 189.2, 150 187.5, 175 186 C 187 185.2, 200 167, 215 161.5 C 222 158.5, 228 158, 240 158 L 307 158 C 313 158, 316 159, 319 161.5 L 346 183 C 348 185, 350 185.5, 354 185.5 C 390 186, 418 188, 438 191.8 C 452 194.6, 460 199.5, 462.3 208 L 463 224 C 463 229, 460 232, 455 232 L 435 232 C 430 220, 421 214, 407 214 C 392 214, 382 218, 375 226 C 370.6 231, 366.5 235.5, 363 239 L 214 239 C 210 224, 200 215, 183 215 C 163 215, 149 223, 141 232 C 125 232, 105 230.8, 92 229.3 C 85 228.4, 80.5 226, 79.6 220 Z"/><path d="M 217 186 L 236 163.5 C 237 162.5, 238 162, 240 162 L 253.5 162 L 253.5 186 Z"/><path d="M 259 162 L 310 162 C 312 162, 313 162.5, 314 163.5 L 343 186 L 259 186 Z"/><path d="M 310.5 162 L 317 186"/><path d="M 90 207.3 C 185 205.5, 330 205.5, 450 207.8"/><circle cx="181.5" cy="238.5" r="23.5"/><circle cx="181.5" cy="238.5" r="6.5"/><circle cx="407.5" cy="238.5" r="23.5"/><circle cx="407.5" cy="238.5" r="6.5"/></g></svg><div class="in"><span class="yr">1965</span><h1>Skylark<br> Shop Manual</h1></div>
+</header>
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button class="tab" role="tab" data-v="search" aria-selected="true"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></i>Search</button>
+  <button class="tab" role="tab" data-v="browse" aria-selected="false"><i><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></i>Browse</button>
+  <button class="tab" role="tab" data-v="specs" aria-selected="false"><i><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.6-.6-2.5z"/></svg></i>Specs</button>
+  <button class="tab" role="tab" data-v="ask" aria-selected="false"><i><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg></i>Ask</button>
+</nav>
+<main>
+
+<style>
+.field{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid transparent;border-radius:var(--r);padding:6px 6px 6px 14px}
+.field>svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round}
+.field input{flex:1;min-width:0;height:48px;border:0;background:none;padding:0 4px;font-size:17px;outline:none}
+.field:focus-within{border-color:var(--red)}
+.mic{width:48px;height:48px;border-radius:var(--rs);display:grid;place-items:center;flex:none;background:var(--red);color:var(--redink)}
+.mic[hidden]{display:none}.mic svg{width:22px;height:22px}
+.mic.x{background:var(--soft);color:var(--ink)}
+.mic.on{animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--red) 25%,transparent)}}
+#q::-webkit-search-cancel-button{display:none}#q:placeholder-shown~#sclear{display:none}
+.seg{display:flex;background:var(--soft);border-radius:18px;padding:4px;margin:14px 0 4px}
+.seg .chip{flex:1;background:none;color:var(--mute);border-radius:10px;min-height:42px;padding:6px 4px;font-weight:600}
+.seg .chip{border-radius:14px}.seg .chip[aria-pressed=true]{background:var(--tile);color:var(--tileink)}
+.status{color:var(--mute);font-size:14px;margin:10px 2px}
+.sec{font-size:19px;margin:22px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+#sugg .chip{white-space:nowrap}
+.offc{background:var(--card);border-radius:var(--r);padding:16px 16px 14px}
+.offc p{margin:0 0 4px;line-height:1.45}
+.bar{height:10px;background:var(--bg);border-radius:99px;overflow:hidden;margin:12px 0 2px}.bar[hidden]{display:none}
+.bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:99px;transition:width .3s}
+.offc .go{margin-top:12px}.go[hidden],.lk[hidden]{display:none}
+.lk{display:block;margin:6px auto 0;min-height:44px;padding:0 12px;color:var(--redtext);font-weight:600;font-size:15px}
+.net{position:fixed;z-index:11;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 24px);background:var(--tile);color:var(--tileink);border-radius:99px;padding:9px 16px;font-size:14px;font-weight:600;line-height:1.3;text-align:center}
+.net[hidden]{display:none}
+.viewer:not([hidden])~.net{display:none}
+@media(max-width:420px){#sugg{gap:8px 6px}#sugg .chip{padding:8px 13px}}
+</style>
+<section class="view" id="v-search">
+  <form class="field" id="sform" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search every page" autocomplete="off" aria-label="Search the manuals"><button type="button" class="mic x" id="sclear" aria-label="Clear search" title="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="mic" id="smic" hidden aria-label="Search by voice" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></form>
+  <div class="seg" id="bookf" role="group" aria-label="Which manual">
+    <button class="chip" data-b="all" aria-pressed="true">Both</button>
+    <button class="chip" data-b="c" aria-pressed="false">Chassis</button>
+    <button class="chip" data-b="b" aria-pressed="false">Body</button>
+  </div>
+  <p class="status" id="sstat">Loading the manuals…</p>
+  <ul class="res" id="results"></ul>
+  <div class="empty" id="sempty">
+    <h2 class="sec">Common lookups</h2>
+    <div class="chips" id="sugg"></div>
+    <h2 class="sec">Saved pages</h2><ul class="res" id="saved"></ul>
+    <h2 class="sec">Recently opened</h2><ul class="res" id="recent"></ul>
+    <h2 class="sec">Offline</h2>
+    <div class="offc" id="offc" aria-live="polite"><p id="offt">Checking what’s on this phone…</p><div class="bar" id="offbar" hidden><i></i></div><button class="go" id="offgo" hidden>Save all page scans</button><button class="lk" id="offrm" hidden>Remove saved page scans</button></div>
+  </div>
+</section>
+
+<style>
+.book{margin-bottom:24px}.book h2{font-size:19px;margin:18px 0 10px}
+.grp{background:var(--card);border:0;border-radius:var(--r);overflow:hidden}
+details+details{border-top:1px solid var(--line)}
+summary{display:flex;align-items:center;gap:14px;min-height:72px;padding:9px 14px;cursor:pointer;list-style:none;font-weight:600;line-height:1.25}
+summary::-webkit-details-marker{display:none}
+summary .pg{min-height:46px}
+summary span.n{margin-left:auto;color:var(--mute);font-size:13.5px;font-weight:500;white-space:nowrap}
+details.on summary span.n::after{content:"✓";margin-left:6px;color:#1d7a55;font-weight:800}
+summary .chev{transition:transform .2s}
+details[open] summary .chev{transform:rotate(90deg)}
+details[open] summary{background:var(--soft)}
+.plist{list-style:none;margin:0;padding:4px 0 8px}
+.plist button{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;padding:12px 16px 12px 86px;min-height:48px}
+.plist button:active{background:var(--soft)}
+.plist b{font-weight:700;min-width:52px;white-space:nowrap;color:var(--redtext)}
+</style>
+<section class="view" id="v-browse" hidden>
+  <h2 class="vh">Browse</h2>
+  <p class="lede">Every group in both manuals, in factory order. Tap a group to see its pages. A ✓ means its page scans are saved on this phone.</p>
+  <div class="book"><h2>Chassis Service Manual</h2><div class="grp" id="bc"></div></div>
+  <div class="book"><h2>Fisher Body Manual, Section 2</h2><div class="grp" id="bb"></div></div>
+</section>
+
+<style>
+.jump{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none;position:sticky;top:0;z-index:3;background:var(--bg)}
+.jump::-webkit-scrollbar{display:none}
+@media(max-width:899px){.jump{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);padding-right:32px}}
+@media(min-width:900px){.jump{flex-wrap:wrap;overflow:visible}}
+.jump .chip{flex:none;background:var(--card)}
+.spec{background:var(--card);border:0;border-radius:var(--r);overflow:hidden;margin:0 0 16px;scroll-margin-top:66px}
+.spec .t{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 6px}
+.spec h2{margin:0;font-size:19px;line-height:1.2}
+.pref{flex:none;min-height:40px;padding:6px 14px;border-radius:99px;background:var(--bg);color:var(--redtext);font-weight:600;font-size:14px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 16px;text-align:left;vertical-align:top}
+td{border-top:1px solid var(--line)}
+th{font-size:13px;font-weight:500;color:var(--mute);padding-top:4px;padding-bottom:6px}
+td.v{text-align:right;white-space:nowrap;font-weight:650;font-variant-numeric:tabular-nums}
+.spec .foot{padding:12px 16px 14px;border-top:1px solid var(--line)}
+.spec .note{margin:0}
+.spec .more{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.scroll{overflow-x:auto}
+@media(max-width:420px){table{font-size:14px}th,td{padding:9px 10px}th:first-child,td:first-child{padding-left:16px}th:last-child,td:last-child{padding-right:16px}}
+</style>
+<section class="view sp" id="v-specs" hidden>
+  <h2 class="vh">Specs</h2>
+  <p class="lede">Typed from the factory pages and checked against the scans. Tap a page number to see the original. Torque values are for clean, lightly oiled threads.</p>
+  <div class="jump" id="jump"></div>
+  <div id="spectables"></div>
+</section>
+
+<style>
+.askbox{background:var(--card);border:2px solid transparent;border-radius:var(--r);padding:12px}
+.askbox:focus-within{border-color:var(--red)}
+.askrow{display:flex;gap:8px;align-items:flex-start}
+.ask textarea{flex:1;width:100%;min-height:110px;border:0;background:none;padding:4px 4px;font-size:17px;resize:vertical;outline:none}
+.go{width:100%;height:54px;margin-top:14px;border-radius:99px;background:var(--red);color:var(--redink);font-weight:700;font-size:17px;}
+.go:disabled{opacity:.5}
+.ans{background:var(--card);border:0;border-radius:var(--r);padding:16px 18px;margin-top:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+.ans:empty{display:none}
+.cites{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+</style>
+<section class="view ask" id="v-ask" hidden>
+  <h2 class="vh">Ask the manual</h2>
+  <p class="lede">Ask the way you’d ask a mechanic. The answer comes only from the manual pages that match, with page numbers so you can check the original.</p>
+  <form id="aform"><div class="askbox"><div class="askrow"><textarea id="aq" placeholder="What’s the torque on the lower ball joint nut?"></textarea><button type="button" class="mic" id="amic" hidden aria-label="Ask by voice" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div></div><button class="go" id="ago">Ask</button></form>
+  <p class="status" id="aoff" hidden>Ask needs a signal. Search, Browse, Specs and saved pages all work without one.</p>
+  <p class="status" id="astat"></p>
+  <div id="aout"></div>
+</section>
+</main>
+<p class="net" id="net" hidden role="status">Offline · Search, Specs and saved pages work</p>
+
+<style>
+.viewer{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column}
+.viewer[hidden]{display:none}
+.vbar{display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));background:var(--card);border-bottom:1px solid var(--line)}
+.vbar .lbl{font-size:20px;font-weight:700;margin-right:auto;line-height:1.1;padding-left:4px}
+.vbar .lbl small{display:block;font-size:12.5px;font-weight:500;color:var(--mute)}
+.ib{min-width:48px;height:48px;border-radius:14px;background:var(--soft);font-size:15px;font-weight:600;padding:0 12px;display:inline-grid;place-items:center}
+.ib[aria-pressed=true]{background:var(--tile);color:var(--tileink)}
+.ib:disabled{opacity:.4}
+#vclose{background:none}
+.ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.vfoot .ib{display:inline-flex;gap:6px;align-items:center;justify-content:center}.vfoot .ib svg{width:18px;height:18px}
+.vbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#e9e8ec}
+.vbody img{display:block;width:100%;max-width:935px;height:auto;margin:0 auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.vbody.z img{width:200%;max-width:1870px}
+.vtext{white-space:pre-wrap;padding:16px;font-size:15px;max-width:760px;margin:0 auto;color:var(--ink);overflow-wrap:anywhere}
+.vfoot{display:flex;gap:8px;padding:8px 10px;padding-bottom:max(8px,env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+.vfoot .ib{flex:1;height:54px}
+</style>
+<div class="viewer" id="viewer" hidden role="dialog" aria-modal="true" aria-label="Manual page">
+  <div class="vbar">
+    <button class="ib" id="vclose" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="lbl" id="vlbl"></div>
+    <button class="ib" id="vzoom" aria-pressed="false" aria-label="Zoom">2×</button>
+    <button class="ib" id="vtxt" aria-pressed="false">Text</button>
+    <button class="ib" id="vsave" aria-pressed="false">Save</button>
+  </div>
+  <div class="vbody" id="vbody"></div>
+  <div class="vfoot"><button class="ib" id="vprev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Previous</button><button class="ib" id="vnext">Next<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null, P=[], byId={}, book='all', cur=null, textMode=false;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const CHEV='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
+/* ---------- specs (typed from the scans) ---------- */
+const SPECS=[
+ ["Tune-up","c425","10-3",["Item","V-6 225","V-8 300"],[
+  ["Spark plug, normal use","AC 44S","AC 44S"],["Spark plug, high speed","AC 42COM","AC 42COM"],["Plug gap",".035\"",".035\""],["Plug thread / hex","14 mm, 13/16\"","14 mm, 13/16\""],
+  ["Point opening",".016\"",".016\""],["Dwell","30° ± 1°","30° ± 1°"],["Timing (BTDC, vacuum hose off, idle)","5°","2½°"],["Firing order","1-6-5-4-3-2","1-8-4-3-6-5-7-2"],
+  ["Distributor no.","1110322","1111083"],["Coil no.","1115087","1115087"],["Spark plug torque","30 ft-lb","30 ft-lb"]]],
+ ["Engine","c20","2-1",["Item","V-6 225","V-8 300"],[
+  ["Bore × stroke","3.750 × 3.400","3.750 × 3.400"],["Compression","9.0 : 1","9.0 (2-bbl) / 10.25 (4-bbl)"],["Horsepower","155 @ 4400","210 @ 4600 / 250 @ 4600"],["Torque","226 lb-ft @ 2400","310 @ 2400 / 335 @ 3000"],
+  ["Idle, synchromesh","550","550"],["Idle, automatic","550 in Drive","550 in Drive"],["Idle, automatic with A/C","600 in Drive","600 in Drive"],["Normal oil pressure","33 psi @ 2400","30 psi @ 2400"],
+  ["Thermostat opens","180°","180°"],["Radiator cap","15 psi","15 psi"]],"V-6 values are on pages 2-1 and 2-2. V-8 values are on pages 2-38 and 2-39.",[["c21","2-2"],["c57","2-38"],["c58","2-39"]]],
+ ["Capacities","c12","1-2",["Item","V-6","V-8"],[
+  ["Cooling, with heater","10.7 qt","13.7 qt"],["Cooling, without heater","10.0 qt","12.7 qt"],["Cooling, with A/C","11.2 qt","15.0 qt"],
+  ["Crankcase refill (with filter)","4 qt (5)","4 qt (5)"],["Dry engine (with dry filter)","5 qt (6)","5 qt (6)"],
+  ["Gas tank","20 gal","20 gal"],["Rear axle","2.5 pt","2.5 pt"],["Automatic transmission","21 pt","21 pt"],["3-speed synchromesh","2 pt","2 pt"],
+  ["4-speed synchromesh","2½ pt","2½ pt"],["Manual steering gear","11 oz","11 oz"],["Power steering system","2 pt","2 pt"]],"The ½ after the 4-speed's 2 is broken in the page 1-2 scan. The 4-speed specs on page 4-26 list 2 1/2 pints. Power steering reads 2 pints on page 1-2. Page 8-10 gives 1 1/4 quarts (2½ pints) for a dry system.",[["c174","4-26"],["c338","8-10"]]],
+ ["Engine torque (ft-lb)","c22","2-3",["Fastener","V-6 & V-8"],[
+  ["Main bearing caps","95–120"],["Connecting rods","30–40"],["Cylinder head","65–80"],["Harmonic balancer to crank","140 min."],["Flywheel to crank","50–65"],
+  ["Oil pan to block","9–13"],["Oil pan drain plug","25–35"],["Intake manifold","25–35"],["Exhaust manifold","10–15"],["Carburetor to manifold","10–15"],
+  ["Timing chain cover","17–23"],["Water pump cover to chain cover","6–8"],["Fuel pump","17–23"],["Rocker arm cover","3–5"],["Rocker shaft bracket","25–35"],
+  ["Motor mount to block","50–75"],["Starter to block","30–40"],["Distributor hold-down","10–15"],["Spark plugs","25–35"]],"Same values on the V-6 page (2-3) and the V-8 page (2-40). The ignition specs on page 10-3 give one figure for spark plugs, 30 ft-lb, which falls inside the 25–35 range. Use 30.",[["c59","2-40"],["c425","10-3"]]],
+ ["Suspension torque (ft-lb)","c302","7-1",["Fastener","Torque"],[
+  ["Upper ball joint to knuckle","40–60"],["Lower ball joint to knuckle","60–95"],["Upper control arm shaft to frame","45–60"],["Lower control arm to frame","65–90"],
+  ["Front shock to upper arm","5–10"],["Front shock to lower arm","12–24"],["Stabilizer link","5–10"],["Stabilizer bracket to frame","10–15"],
+  ["Rear upper/lower control arm (either end)","65–90"],["Coil spring to axle","20–30"],["Rear shock, upper","12–24"],["Rear shock, lower","30–60"]]],
+ ["Brakes","c388","9-1",["Item","Value"],[
+  ["Front anchor pin","80–105 ft-lb"],["Brake assembly & steering arm to knuckle","60–82 ft-lb"],["Rear brake assembly to axle","45–60 ft-lb"],["Wheel cylinder to backing plate","10–12 ft-lb"],
+  ["Master cylinder/pedal bracket to dash","20–28 ft-lb"],["Front lining (W × min. thickness)","2.50\" × .196\" pri. / .260\" sec."],["Rear lining, except Sportwagon","2.00\" × .196\" pri. / .260\" sec."],["Rear lining, Sportwagon","2.50\" × .196\" pri. / .260\" sec."],["Static line pressure, released","8–16 psi"]]],
+ ["Wheels & tires","c303","7-2",["Item","Value"],[
+  ["Wheel","14 × 5.00, 5 studs (14 × 6.00 on Sportwagon)"],["Tire, V-6 sedan/coupe/conv. less A/C","6.95 × 14 (opt. 7.35)"],["Tire, V-6 with A/C or V-8","7.35 × 14 (opt. 7.75)"],["Tire, Skylark Sportwagon","7.75 × 14"],
+  ["Pressure, average load (cars)","24 cold / 30 hot"],["Pressure, full load (cars)","28–30 cold / 34–36 hot"]],"Wheel size is on page 7-1. Tires and pressures are on page 7-2.",[["c302","7-1"]]]
+];
+$("#spectables").innerHTML=SPECS.map(([t,pid,lb,h,rows,n,more=[]],k)=>`<section class="spec" id="spec-${k}"><div class="t"><h2>${esc(t)}</h2><button class="pref" data-open="${esc(pid)}">Page ${esc(lb)} ›</button></div>
+<div class="scroll"><table><thead><tr>${h.map((x,i)=>`<th${i?' style="text-align:right"':''}>${esc(x)}</th>`).join('')}</tr></thead>
+<tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="v"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${n||more.length?`<div class="foot">${n?`<p class="note">${esc(n)}</p>`:''}${more.length?`<div class="more">${more.map(([q,l])=>`<button class="pref" data-open="${esc(q)}">Page ${esc(l)} ›</button>`).join('')}</div>`:''}</div>`:''}</section>`).join('');
+$('#jump').innerHTML=SPECS.map(([t],k)=>`<button class="chip" data-jump="${k}">${esc(t.replace(/ \(.*\)$/,''))}</button>`).join('');
+$('#jump').onclick=e=>{const b=e.target.closest('[data-jump]');if(b)$('#spec-'+b.dataset.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+
+/* ---------- views ---------- */
+const VIEWS=['search','browse','specs','ask'];
+function show(v){const was=store.get('tab','search');for(const x of VIEWS)$('#v-'+x).hidden=x!==v;$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));
+ document.body.classList.toggle('home',v==='search');if(was!==v)scrollTo(0,0);store.set('tab',v)}
+$$('.tab').forEach(t=>t.onclick=()=>{if(location.hash.slice(1)===t.dataset.v)scrollTo({top:0,behavior:'smooth'});location.hash=t.dataset.v});
+function route(){const h=location.hash.slice(1);
+ if(h.startsWith('page-')){if(D)openPage(h.slice(5),false);return}
+ $('#viewer').hidden=true;document.body.style.overflow='';show(VIEWS.includes(h)?h:'search')}
+addEventListener('hashchange',route);
+
+/* ---------- labels ---------- */
+const gname=p=>p.b==='c'?(D.cg[p.g]||''):(D.bg[p.g]||'');
+const bname=p=>p.b==='c'?'Chassis':'Body';
+const title=p=>p.h&&p.h.length?p.h[0]:p.ch?p.ch+' (continued)':gname(p);
+const row=(p,snip='')=>`<li><button data-open="${esc(p.id)}"><span class="pg ${p.b}">${esc(p.pg)}<small>${bname(p)}</small></span><span class="rb"><div class="rt">${esc(title(p))}</div><div class="rs">${snip||esc(gname(p))}</div></span>${CHEV}</button></li>`;
+
+/* ---------- search ---------- */
+const SYN={trans:'transmission',tranny:'transmission',plugs:'spark plug',plug:'spark',carb:'carburetor',alt:'generator',alternator:'delcotron',generator:'delcotron',
+ window:'window glass',glass:'glass',bleed:'bleeding',bleeding:'bleeding',lug:'wheel',ac:'air conditioning',heater:'heater',top:'folding top',convertible:'folding top',
+ diff:'differential',posi:'positive traction',wiper:'wiper',dwell:'dwell',points:'contact point',timing:'timing',torque:'torque',idle:'idle',choke:'choke',
+ 'u-joint':'universal joint',ujoint:'universal joint',caster:'caster',camber:'camber',toe:'toe-in',alignment:'alignment',headliner:'headlining',door:'door',lock:'lock',seat:'seat'};
+const STOP=new Set('the a an of on to for in is it my how what do does i and or with at be are where which when can you your from by this that'.split(' '));
+function terms(q){const out=[];for(let w of q.toLowerCase().match(/[a-z0-9.\-/]+/g)||[]){w=w.replace(/^[.\-]+|[.\-]+$/g,'');if(!w||STOP.has(w))continue;out.push(w);if(SYN[w]&&SYN[w]!==w)out.push(...SYN[w].split(' '))}return [...new Set(out)]}
+function search(q,limit=40,bk=book){
+ const T=terms(q);if(!T.length)return [];
+ const idf={};for(const t of T){let n=0;for(const p of P)if(p.lt.includes(t))n++;idf[t]=n?Math.log(1+P.length/n):0}
+ const phrase=q.toLowerCase().trim();
+ const sc=[];for(const p of P){if(bk!=='all'&&p.b!==bk)continue;let s=0,hit=0;
+  for(const t of T){if(!idf[t])continue;let c=0,i=-1;while((i=p.lt.indexOf(t,i+1))>-1&&c<8)c++;if(c){hit++;s+=idf[t]*(1+Math.log(c));if(p.lh.includes(t))s+=idf[t]*2.5}}
+  if(!hit)continue;s*=hit/T.length;if(phrase.length>4&&p.lt.includes(phrase))s*=1.8;if(p.g==='14'||p.g==='2M')s*=.6;sc.push([s,p])}
+ sc.sort((a,b)=>b[0]-a[0]);return sc.slice(0,limit).map(x=>x[1]).map(p=>(p._T=T,p))}
+function snippet(p,T){const t=p.t,lt=p.lt;let at=-1;for(const w of T){const i=lt.indexOf(w);if(i>-1&&(at<0||i<at))at=i}
+ if(at<0)return esc(gname(p));const s=Math.max(0,at-70),e=Math.min(t.length,at+130);
+ let x=esc((s?'…':'')+t.slice(s,e).replace(/\s+/g,' ')+(e<t.length?'…':''));
+ for(const w of T.filter(w=>w.length>2))x=x.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>');return x}
+function runSearch(){const q=$('#q').value.trim();
+ if(!D)return;if(!q){$('#results').innerHTML='';$('#sempty').hidden=false;$('#sstat').textContent=`${P.length} pages ready to search.`;lists();return}
+ $('#sempty').hidden=true;const R=search(q);
+ $('#sstat').textContent=R.length?`Best matches for “${q}”, most useful first`:`No pages mention “${q}”. Try a shorter word, or the part’s name as the manual says it.`;
+ $('#results').innerHTML=R.map(p=>row(p,snippet(p,p._T))).join('')}
+let st;$('#q').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(runSearch,180)});
+$('#sclear').onclick=()=>{clearTimeout(st);base='';$('#q').value='';runSearch();$('#q').focus()};
+$('#sform').addEventListener('submit',e=>{e.preventDefault();runSearch();$('#q').blur()});
+$('#bookf').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;book=b.dataset.b;$$('#bookf .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));runSearch()};
+const SUGG=['ignition timing','bleeding brakes','carburetor adjustment','door window glass','convertible top','oil pump','water pump','band adjustment','wheel alignment','headlight aim','heater core','quarter window'];
+$('#sugg').innerHTML=SUGG.map(s=>`<button class="chip" data-s="${esc(s)}">${esc(s[0].toUpperCase()+s.slice(1))}</button>`).join('');
+$('#sugg').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;$('#q').value=b.dataset.s;runSearch()};
+function lists(){const sv=store.get('saved',[]).filter(i=>byId[i]),rc=store.get('recent',[]).filter(i=>byId[i]);
+ $('#saved').innerHTML=sv.length?sv.map(i=>row(byId[i])).join(''):'<li class="note">Tap Save on any page to keep it here.</li>';
+ $('#recent').innerHTML=rc.length?rc.slice(0,8).map(i=>row(byId[i])).join(''):'<li class="note">Pages you open will show up here.</li>'}
+
+/* ---------- browse ---------- */
+function browse(){for(const [b,el,names] of [['c','#bc',D.cg],['b','#bb',D.bg]]){
+ $(el).innerHTML=Object.keys(names).map(g=>{const ps=P.filter(p=>p.b===b&&p.g===g);if(!ps.length)return'';
+  return `<details data-k="${esc(b+'-'+g)}"><summary><span class="pg ${b}">${esc(g)}</span><span>${esc(names[g])}</span><span class="n">${esc(ps[0].pg)}–${esc(ps[ps.length-1].pg.split('-').pop())}</span>${CHEV}</summary>
+  <ul class="plist">${ps.map(p=>`<li><button data-open="${esc(p.id)}"><b>${esc(p.pg)}</b><span>${esc((p.h||[]).slice(0,2).join(', ')||names[g])}</span></button></li>`).join('')}</ul></details>`}).join('')}offUI()}
+
+/* ---------- viewer ---------- */
+function openPage(id,push=true){const p=byId[id];if(!p)return;cur=p;
+ if(push&&location.hash!=='#page-'+id){location.hash='page-'+id;return}
+ $('#vlbl').innerHTML=`${esc(p.pg)}<small>${bname(p)}, ${esc(gname(p))}</small>`;
+ renderPage();$('#viewer').hidden=false;document.body.style.overflow='hidden';
+ const sv=store.get('saved',[]);$('#vsave').setAttribute('aria-pressed',sv.includes(id));$('#vsave').textContent=sv.includes(id)?'Saved':'Save';
+ const rc=store.get('recent',[]).filter(x=>x!==id);rc.unshift(id);store.set('recent',rc.slice(0,20));
+ const i=P.indexOf(p);$('#vprev').disabled=!P[i-1]||P[i-1].b!==p.b;$('#vnext').disabled=!P[i+1]||P[i+1].b!==p.b}
+function renderPage(){const p=cur,b=$('#vbody');b.scrollTop=0;
+ if(textMode){b.innerHTML=`<div class="vtext"></div>`;b.firstChild.textContent=p.t||'(No text on this page.)'}
+ else{b.innerHTML=`<p class="vtext">Loading page ${esc(p.pg)}…</p>`;
+  pageImg(p).then(u=>{if(cur!==p||textMode)return;b.innerHTML=`<img src="${u}" alt="Scanned manual page ${esc(p.pg)}">`})
+   .catch(()=>{if(cur===p)b.innerHTML=navigator.onLine===false?'<p class="vtext">This page’s scan isn’t saved on your phone yet, and there’s no signal. Tap Text to read the page. Next time you have signal, use Save all page scans on the Search tab.</p>':'<p class="vtext">The page image didn’t load. Check your signal and tap the page again, or tap Text to read it.</p>'})}}
+/* ---------- offline storage (IndexedDB; service workers aren't allowed in artifacts) ----------
+   Bump DATA_VER whenever data.json changes and IMG_VER whenever img/*.json change, so phones refresh their copy. */
+const DATA_VER='08b7e274',IMG_VER='1',SCAN_MB=38;
+const idb={db:null,
+ open(){return this.db??=new Promise((ok,no)=>{try{const r=indexedDB.open('skylark-manual',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('kv');d.createObjectStore('img')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(0)}catch(e){no(e)}})},
+ async tx(st,mode,fn){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction(st,mode),r=fn(t.objectStore(st));let out;if(r)r.onsuccess=()=>out=r.result;t.oncomplete=()=>ok(out);t.onerror=t.onabort=()=>no(t.error)})},
+ get(st,k){return this.tx(st,'readonly',s=>s.get(k))},keys(st){return this.tx(st,'readonly',s=>s.getAllKeys())},
+ putMany(st,e){return this.tx(st,'readwrite',s=>{for(const [k,v] of e)s.put(v,k)})},clear(st){return this.tx(st,'readwrite',s=>s.clear())}};
+let idbOK=null,saving=false,rmArm=false;const have=new Set(),bundles={},urls={};
+const gk=p=>p.b+'-'+p.g;
+async function readText(r,on){const rd=r.body?.getReader();if(!rd)return r.text();const ch=[];let got=0;
+ for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;on?.(value.length,got)}return new TextDecoder().decode(await new Blob(ch).arrayBuffer())}
+function grab(k,on,strict){return bundles[k]??=(async()=>{const r=await fetch('img/'+encodeURIComponent(k)+'.json');if(!r.ok)throw 0;
+ const j=JSON.parse(await readText(r,on)),out={};
+ for(const id in j){const s=atob(j[id]),a=new Uint8Array(s.length);for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);out[id]=new Blob([a],{type:'image/png'})}
+ try{await idb.putMany('img',Object.entries(out));for(const id in out)have.add(id);offUI()}catch(e){if(strict)throw Object.assign(new Error('space'),{space:1})}
+ return out})().catch(e=>{delete bundles[k];throw e})}
+async function pageImg(p){if(urls[p.id])return urls[p.id];
+ if(have.has(p.id)){try{const b=await idb.get('img',p.id);if(b)return urls[p.id]=URL.createObjectURL(b)}catch(e){}}
+ const m=await grab(gk(p));return urls[p.id]??=URL.createObjectURL(m[p.id])}
+async function initStore(){try{if(await idb.get('kv','imgver')!==IMG_VER){await idb.clear('img');await idb.putMany('kv',[['imgver',IMG_VER]])}
+ for(const k of await idb.keys('img'))have.add(k);idbOK=true}catch(e){idbOK=false}offUI()}
+function offUI(){if(!D||idbOK===null)return;const all=P.length,n=P.filter(p=>have.has(p.id)).length;
+ for(const d of $$('details[data-k]'))d.classList.toggle('on',P.every(p=>gk(p)!==d.dataset.k||have.has(p.id)));
+ if(saving)return;$('#offbar').hidden=true;
+ if(!idbOK){$('#offt').textContent='This browser won’t let the app keep the manual on your phone, so it needs a signal to load pages.';$('#offgo').hidden=$('#offrm').hidden=true;return}
+ $('#offt').textContent=n>=all?`Everything is on this phone: the text of all ${all} pages, the specs and every page scan. It all works with no signal.`
+  :`The text of all ${all} pages and the specs are on this phone, so Search, Browse and Specs work with no signal. ${n?`${n} of ${all} page scans are saved too; pages you open are kept automatically.`:'Page scans are kept on the phone as you open them.'}`;
+ $('#offgo').hidden=n>=all;$('#offgo').textContent=`${n?'Save the rest':'Save all page scans'} (${Math.max(1,Math.round(SCAN_MB*(all-n)/all))} MB)`;
+ $('#offrm').hidden=!n;$('#offrm').textContent='Remove saved page scans';rmArm=false}
+$('#offgo').onclick=async()=>{if(saving||!D)return;
+ if(!navigator.onLine){$('#offt').textContent='You need a signal to save the page scans. Try again when you have one.';return}
+ saving=true;$('#offgo').hidden=$('#offrm').hidden=true;$('#offbar').hidden=false;try{navigator.storage?.persist?.().catch(()=>{})}catch(e){}
+ const all=P.length,todo=[...new Set(P.filter(p=>!have.has(p.id)).map(gk))];let mb=0,err=null;
+ const prog=()=>{const n=P.filter(p=>have.has(p.id)).length;$('#offbar i').style.width=(100*n/all).toFixed(1)+'%';$('#offt').textContent=`Saving page scans… ${n} of ${all} pages (${mb.toFixed(1)} MB downloaded). Keep this screen open.`};prog();
+ for(const k of todo){try{await grab(k,x=>{mb+=x/1048576;prog()},true);delete bundles[k];prog()}catch(e){err=e;break}}
+ saving=false;offUI();
+ if(err)$('#offt').textContent=err.space?'Your phone ran out of room for the page scans. Free up some space and tap the button again.':'Saving stopped, probably because the signal dropped. Tap the button to pick up where it left off.'};
+$('#offrm').onclick=async()=>{if(!rmArm){rmArm=true;$('#offrm').textContent='Tap again to remove them (text and specs stay)';return}
+ try{await idb.clear('img')}catch(e){}have.clear();for(const k in urls){URL.revokeObjectURL(urls[k]);delete urls[k]}offUI()};
+async function backfillSaved(){if(!idbOK||!navigator.onLine)return;for(const k of new Set(store.get('saved',[]).filter(i=>byId[i]&&!have.has(i)).map(i=>gk(byId[i])))){try{await grab(k)}catch(e){return}}}
+function net(){const off=navigator.onLine===false;$('#net').hidden=!off;$('#aoff').hidden=!off||!window.claude?.use;$('#ago').disabled=off||!window.claude?.use}
+addEventListener('online',()=>{net();backfillSaved()});addEventListener('offline',net);
+function closeViewer(){if(location.hash.startsWith('#page-')){history.length>1?history.back():(location.hash=store.get('tab','search'))}setTimeout(()=>{if(location.hash.startsWith('#page-'))location.hash=store.get('tab','search')},120)}
+$('#vclose').onclick=closeViewer;
+addEventListener('keydown',e=>{if($('#viewer').hidden)return;if(e.key==='Escape')closeViewer();if(e.key==='ArrowRight')$('#vnext').click();if(e.key==='ArrowLeft')$('#vprev').click()});
+$('#vzoom').onclick=()=>{const z=$('#vbody').classList.toggle('z');$('#vzoom').setAttribute('aria-pressed',z)};
+$('#vtxt').onclick=()=>{textMode=!textMode;$('#vtxt').setAttribute('aria-pressed',textMode);renderPage()};
+$('#vsave').onclick=()=>{let sv=store.get('saved',[]);const on=sv.includes(cur.id);sv=on?sv.filter(x=>x!==cur.id):[cur.id,...sv];store.set('saved',sv);if(!on&&!have.has(cur.id)&&navigator.onLine)grab(gk(cur)).catch(()=>{});$('#vsave').setAttribute('aria-pressed',!on);$('#vsave').textContent=on?'Save':'Saved';lists()};
+const step=d=>{const i=P.indexOf(cur)+d;if(P[i]&&P[i].b===cur.b)location.replace('#page-'+P[i].id)};
+$('#vprev').onclick=()=>step(-1);$('#vnext').onclick=()=>step(1);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b&&D){e.preventDefault();openPage(b.dataset.open)}});
+
+/* ---------- ask ---------- */
+let sample=null,busy=null;
+const inClaude=!!window.claude?.use;
+if(!inClaude){$('#astat').textContent='Asking in plain English only works when the app is opened inside Claude. Search, Browse and Specs have every page.';$('#aq').disabled=true;$('#ago').disabled=true;$('#aq').placeholder='Only available inside Claude'}
+window.claude?.use?.('sample').then(s=>{sample=s;if(!s)$('#astat').textContent='Asking in plain English isn’t available in this view. Search still works on every page.'}).catch(()=>{});
+$('#aform').addEventListener('submit',async e=>{e.preventDefault();const q=$('#aq').value.trim();if(!q||!D)return;
+ if(navigator.onLine===false){net();return}
+ if(!sample){$('#astat').textContent='Asking isn’t available here right now. Try the Search tab.';return}
+ busy?.abort();busy=new AbortController();
+ const R=search(q,7,'all');if(!R.length){$('#astat').textContent='No manual pages match that question. Try naming the part.';return}
+ const ctx=R.map(p=>`[${bname(p)} ${p.pg}]\n${p.t.slice(0,3500)}`).join('\n\n---\n\n');
+ const prompt=`You answer questions about a 1965 Buick Skylark/Special using ONLY the factory manual pages below (scanned text with some recognition errors). The car is a 43000 (V-6) or 44000 (V-8) series. Rules: answer in plain words a home mechanic can follow, short; give exact numbers as printed; after every fact cite the page in brackets exactly like [Chassis 7-1] or [Body 2D-12]; if a number looks garbled or the pages don't cover it, say so and point to the closest page; never use outside knowledge.\n\nQuestion: ${q}\n\nPages:\n${ctx}`;
+ $('#ago').disabled=true;$('#astat').textContent='Reading the matching pages…';$('#aout').innerHTML='<div class="ans" id="atext"></div><div class="cites" id="acite"></div>';
+ try{const r=await sample(prompt,{signal:busy.signal,modelTier:'default',onText:({text})=>{$('#atext').textContent=text}});
+  $('#atext').textContent=r.text;$('#astat').textContent='';
+  const seen=new Set();const cites=[...r.text.matchAll(/\[(Chassis|Body) ([0-9A-Z]+-\d+)\]/g)].map(m=>P.find(p=>bname(p)===m[1]&&p.pg===m[2])).filter(p=>p&&!seen.has(p.id)&&seen.add(p.id));
+  const list=cites.length?cites:R.slice(0,4);
+  $('#acite').innerHTML='<span class="note" style="width:100%">Open the pages:</span>'+list.map(p=>`<button class="chip" data-open="${esc(p.id)}">${bname(p)} ${esc(p.pg)}</button>`).join('')}
+ catch(err){$('#astat').textContent=err?.code==='rate_limited'?'Too many questions at once. Wait a minute and try again.':err?.code==='not_granted'?'Asking was not allowed. Search still works.':'Something went wrong getting an answer. Try again.'}
+ finally{$('#ago').disabled=false;net()}});
+
+/* ---------- voice ---------- */
+let dict=null,target=null,base='',saidNo=false;
+function webDictation(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+ let rec=null,pc=()=>{},fc=()=>{},sc=()=>{};
+ return{onPartial(f){pc=f},onFinal(f){fc=f},onState(f){sc=f},
+  start(){return new Promise((ok,no)=>{rec=new SR();rec.lang='en-US';rec.interimResults=true;rec.continuous=false;let started=false;
+   rec.onstart=()=>{started=true;sc({state:'listening'});ok()};
+   rec.onresult=e=>{let fin='',part='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin+=r[0].transcript;else part+=r[0].transcript}if(fin)fc({text:fin.trim()});else if(part)pc({text:part.trim()})};
+   rec.onerror=e=>{const err={code:(e.error==='not-allowed'||e.error==='service-not-allowed')?'not_granted':e.error};if(!started)no(err)};
+   rec.onend=()=>{rec=null;sc({state:'idle'})};
+   try{rec.start()}catch(e){no(e)}})},
+  stop(){try{rec?.stop()}catch(e){}return Promise.resolve()}}}
+(window.claude?.use?window.claude.use('dictation'):Promise.resolve(webDictation())).then(d=>{if(!d)return;dict=d;$('#smic').hidden=false;$('#amic').hidden=false;
+ d.onPartial(({text})=>{if(target)target.inp.value=(base+' '+text).trim()});
+ d.onFinal(({text})=>{if(!target)return;base=(base+' '+text).trim();target.inp.value=base;if(target.inp.id==='q')runSearch()});
+ d.onState(({state})=>{const on=state==='listening';for(const m of ['#smic','#amic']){const b=$(m),me=target&&target.btn===b&&on;b.classList.toggle('on',me);b.setAttribute('aria-pressed',me)}
+  if(!on&&target){const t=target;target=null;if(t.inp.id==='q')runSearch();$('#sstat').dataset.v=''}});
+}).catch(()=>{});
+function voice(btn,inp,replace){if(!dict||saidNo)return;
+ if(target&&target.btn===btn){dict.stop().catch(()=>{});return}
+ if(target)dict.stop().catch(()=>{});
+ target={btn,inp};base=replace?'':inp.value.trim();if(replace)inp.value='';
+ dict.start().catch(e=>{target=null;if(e?.code==='not_granted'){saidNo=true;$('#smic').hidden=$('#amic').hidden=true}
+  const st=inp.id==='q'?'#sstat':'#astat';$(st).textContent=e?.code==='not_granted'?'Voice search is off. You can still type.':'Voice didn’t start. Tap the microphone to try again.'})}
+$('#smic').onclick=()=>{show('search');voice($('#smic'),$('#q'),true)};
+$('#amic').onclick=()=>voice($('#amic'),$('#aq'),false);
+$('#aq').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();$('#aform').requestSubmit()}});
+
+/* ---------- load: the manual text comes from the phone when it's there ---------- */
+(async()=>{try{const st=initStore();let txt=null;
+ try{if(await idb.get('kv','dataver')===DATA_VER)txt=await idb.get('kv','data')}catch(e){}
+ if(!txt){try{const res=await fetch('data.json');if(!res.ok)throw 0;
+   txt=await readText(res,(n,got)=>{$('#sstat').textContent=`Loading the manuals… ${(got/1048576).toFixed(1)} MB`});
+   idb.putMany('kv',[['data',txt],['dataver',DATA_VER]]).catch(()=>{})}
+  catch(e){try{txt=await idb.get('kv','data')}catch(_){}if(!txt)throw e}}
+ D=JSON.parse(txt);
+ P=D.pages;let last=null;for(const p of P){byId[p.id]=p;p.lt=p.t.toLowerCase();p.lh=(p.h||[]).join(' ').toLowerCase();
+  if(last&&last.b===p.b&&last.g===p.g&&!(p.h&&p.h.length))p.ch=last.h?.[0]||last.ch;last=p}
+ browse();runSearch();route();await st;offUI();backfillSaved();
+}catch(e){$('#sstat').textContent=navigator.onLine===false?'The manual isn’t on this phone yet. Open the app once with a signal and it will keep a copy for next time.':'The manual pages didn’t load. Reload the page to try again.'}})();
+net();
+route();
+if(!window.claude&&'serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
