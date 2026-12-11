@@ -49,7 +49,7 @@ input,textarea{caret-color:var(--red)}
 .yr{display:inline-block;font:400 14px/1 Anton,Impact,sans-serif;letter-spacing:.03em;padding:6px 10px;border-radius:99px;background:var(--sun);color:var(--sunink);vertical-align:middle}
 .hd h1{margin:0;font-size:20px;line-height:1.05;display:inline;vertical-align:middle;margin-left:8px}
 .hd br{display:none}
-.car{position:absolute;right:16px;top:calc(env(safe-area-inset-top) + 30px);width:121px;height:36px;padding:8px 18px;box-sizing:content-box;background:var(--sun);border-radius:99px;pointer-events:none;display:none}
+.car{position:absolute;right:calc(max(5vw,16px) + max(0px,(100% - 2*max(5vw,16px) - 860px)/2));top:calc(env(safe-area-inset-top) + 30px);width:121px;height:36px;padding:8px 18px;box-sizing:content-box;background:var(--sun);border-radius:99px;pointer-events:none;display:none}
 .hd .in>*{position:relative;z-index:1}
 .hd>.car{position:absolute;z-index:1}
 .sun{position:absolute;right:-90px;top:-30px;width:270px;height:140px;background:var(--sun);border-radius:50%/60% 60% 40% 40%;transform:rotate(-12deg);display:none;z-index:0}
