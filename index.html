@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Skylark Manual">
-<meta name="claude:search" content="A phone lookup app for the 1965 Buick Special and Skylark chassis service manual and the 1965 Fisher Body service manual. Search every page, browse by group, read a quick sheet of torque values, capacities and tune-up specs, or ask a question in plain English and get the answer with page numbers. Friendly 1960s brochure look in mint, coral and a golden sunburst behind an outline of a 1965 coupe, with soft rounded cards and a thumb-reach tab bar at the bottom; each result opens the scanned factory page. Keeps the manual on the phone for use with no signal.">
+<meta name="claude:search" content="A phone lookup app for the 1965 Buick Special and Skylark chassis service manual and the 1965 Fisher Body service manual. Search every page, browse by group, read a quick sheet of torque values, capacities and tune-up specs. Friendly 1960s brochure look in mint, coral and a golden sunburst behind an outline of a 1965 coupe, with soft rounded cards and a thumb-reach tab bar at the bottom; each result opens the scanned factory page. Keeps the manual on the phone for use with no signal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -102,7 +102,6 @@ mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
   <button class="tab" role="tab" data-v="search" aria-selected="true"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></i>Search</button>
   <button class="tab" role="tab" data-v="browse" aria-selected="false"><i><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></i>Browse</button>
   <button class="tab" role="tab" data-v="specs" aria-selected="false"><i><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.6-.6-2.5z"/></svg></i>Specs</button>
-  <button class="tab" role="tab" data-v="ask" aria-selected="false"><i><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg></i>Ask</button>
 </nav>
 <main>
 
@@ -206,24 +205,12 @@ td.v{text-align:right;white-space:nowrap;font-weight:650;font-variant-numeric:ta
 </section>
 
 <style>
-.askbox{background:var(--card);border:2px solid transparent;border-radius:var(--r);padding:12px}
-.askbox:focus-within{border-color:var(--red)}
-.askrow{display:flex;gap:8px;align-items:flex-start}
-.ask textarea{flex:1;width:100%;min-height:110px;border:0;background:none;padding:4px 4px;font-size:17px;resize:vertical;outline:none}
 .go{width:100%;height:54px;margin-top:14px;border-radius:99px;background:var(--red);color:var(--redink);font-weight:700;font-size:17px;}
 .go:disabled{opacity:.5}
 .ans{background:var(--card);border:0;border-radius:var(--r);padding:16px 18px;margin-top:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
 .ans:empty{display:none}
 .cites{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 </style>
-<section class="view ask" id="v-ask" hidden>
-  <h2 class="vh">Ask the manual</h2>
-  <p class="lede">Ask the way you’d ask a mechanic. The answer comes only from the manual pages that match, with page numbers so you can check the original.</p>
-  <form id="aform"><div class="askbox"><div class="askrow"><textarea id="aq" placeholder="What’s the torque on the lower ball joint nut?"></textarea><button type="button" class="mic" id="amic" hidden aria-label="Ask by voice" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div></div><button class="go" id="ago">Ask</button></form>
-  <p class="status" id="aoff" hidden>Ask needs a signal. Search, Browse, Specs and saved pages all work without one.</p>
-  <p class="status" id="astat"></p>
-  <div id="aout"></div>
-</section>
 </main>
 <p class="net" id="net" hidden role="status">Offline · Search, Specs and saved pages work</p>
 
@@ -303,7 +290,7 @@ $('#jump').innerHTML=SPECS.map(([t],k)=>`<button class="chip" data-jump="${k}">$
 $('#jump').onclick=e=>{const b=e.target.closest('[data-jump]');if(b)$('#spec-'+b.dataset.jump).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
 
 /* ---------- views ---------- */
-const VIEWS=['search','browse','specs','ask'];
+const VIEWS=['search','browse','specs'];
 function show(v){const was=store.get('tab','search');for(const x of VIEWS)$('#v-'+x).hidden=x!==v;$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v===v));
  document.body.classList.toggle('home',v==='search');if(was!==v)scrollTo(0,0);store.set('tab',v)}
 $$('.tab').forEach(t=>t.onclick=()=>{if(location.hash.slice(1)===t.dataset.v)scrollTo({top:0,behavior:'smooth'});location.hash=t.dataset.v});
@@ -413,7 +400,7 @@ $('#offgo').onclick=async()=>{if(saving||!D)return;
 $('#offrm').onclick=async()=>{if(!rmArm){rmArm=true;$('#offrm').textContent='Tap again to remove them (text and specs stay)';return}
  try{await idb.clear('img')}catch(e){}have.clear();for(const k in urls){URL.revokeObjectURL(urls[k]);delete urls[k]}offUI()};
 async function backfillSaved(){if(!idbOK||!navigator.onLine)return;for(const k of new Set(store.get('saved',[]).filter(i=>byId[i]&&!have.has(i)).map(i=>gk(byId[i])))){try{await grab(k)}catch(e){return}}}
-function net(){const off=navigator.onLine===false;$('#net').hidden=!off;$('#aoff').hidden=!off||!window.claude?.use;$('#ago').disabled=off||!window.claude?.use}
+function net(){const off=navigator.onLine===false;$('#net').hidden=!off}
 addEventListener('online',()=>{net();backfillSaved()});addEventListener('offline',net);
 function closeViewer(){if(location.hash.startsWith('#page-')){history.length>1?history.back():(location.hash=store.get('tab','search'))}setTimeout(()=>{if(location.hash.startsWith('#page-'))location.hash=store.get('tab','search')},120)}
 $('#vclose').onclick=closeViewer;
@@ -425,26 +412,6 @@ const step=d=>{const i=P.indexOf(cur)+d;if(P[i]&&P[i].b===cur.b)location.replace
 $('#vprev').onclick=()=>step(-1);$('#vnext').onclick=()=>step(1);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b&&D){e.preventDefault();openPage(b.dataset.open)}});
 
-/* ---------- ask ---------- */
-let sample=null,busy=null;
-const inClaude=!!window.claude?.use;
-if(!inClaude){$('#astat').textContent='Asking in plain English only works when the app is opened inside Claude. Search, Browse and Specs have every page.';$('#aq').disabled=true;$('#ago').disabled=true;$('#aq').placeholder='Only available inside Claude'}
-window.claude?.use?.('sample').then(s=>{sample=s;if(!s)$('#astat').textContent='Asking in plain English isn’t available in this view. Search still works on every page.'}).catch(()=>{});
-$('#aform').addEventListener('submit',async e=>{e.preventDefault();const q=$('#aq').value.trim();if(!q||!D)return;
- if(navigator.onLine===false){net();return}
- if(!sample){$('#astat').textContent='Asking isn’t available here right now. Try the Search tab.';return}
- busy?.abort();busy=new AbortController();
- const R=search(q,7,'all');if(!R.length){$('#astat').textContent='No manual pages match that question. Try naming the part.';return}
- const ctx=R.map(p=>`[${bname(p)} ${p.pg}]\n${p.t.slice(0,3500)}`).join('\n\n---\n\n');
- const prompt=`You answer questions about a 1965 Buick Skylark/Special using ONLY the factory manual pages below (scanned text with some recognition errors). The car is a 43000 (V-6) or 44000 (V-8) series. Rules: answer in plain words a home mechanic can follow, short; give exact numbers as printed; after every fact cite the page in brackets exactly like [Chassis 7-1] or [Body 2D-12]; if a number looks garbled or the pages don't cover it, say so and point to the closest page; never use outside knowledge.\n\nQuestion: ${q}\n\nPages:\n${ctx}`;
- $('#ago').disabled=true;$('#astat').textContent='Reading the matching pages…';$('#aout').innerHTML='<div class="ans" id="atext"></div><div class="cites" id="acite"></div>';
- try{const r=await sample(prompt,{signal:busy.signal,modelTier:'default',onText:({text})=>{$('#atext').textContent=text}});
-  $('#atext').textContent=r.text;$('#astat').textContent='';
-  const seen=new Set();const cites=[...r.text.matchAll(/\[(Chassis|Body) ([0-9A-Z]+-\d+)\]/g)].map(m=>P.find(p=>bname(p)===m[1]&&p.pg===m[2])).filter(p=>p&&!seen.has(p.id)&&seen.add(p.id));
-  const list=cites.length?cites:R.slice(0,4);
-  $('#acite').innerHTML='<span class="note" style="width:100%">Open the pages:</span>'+list.map(p=>`<button class="chip" data-open="${esc(p.id)}">${bname(p)} ${esc(p.pg)}</button>`).join('')}
- catch(err){$('#astat').textContent=err?.code==='rate_limited'?'Too many questions at once. Wait a minute and try again.':err?.code==='not_granted'?'Asking was not allowed. Search still works.':'Something went wrong getting an answer. Try again.'}
- finally{$('#ago').disabled=false;net()}});
 
 /* ---------- voice ---------- */
 let dict=null,target=null,base='',saidNo=false;
@@ -458,21 +425,19 @@ function webDictation(){const SR=window.SpeechRecognition||window.webkitSpeechRe
    rec.onend=()=>{rec=null;sc({state:'idle'})};
    try{rec.start()}catch(e){no(e)}})},
   stop(){try{rec?.stop()}catch(e){}return Promise.resolve()}}}
-(window.claude?.use?window.claude.use('dictation'):Promise.resolve(webDictation())).then(d=>{if(!d)return;dict=d;$('#smic').hidden=false;$('#amic').hidden=false;
+(window.claude?.use?window.claude.use('dictation'):Promise.resolve(webDictation())).then(d=>{if(!d)return;dict=d;$('#smic').hidden=false;
  d.onPartial(({text})=>{if(target)target.inp.value=(base+' '+text).trim()});
  d.onFinal(({text})=>{if(!target)return;base=(base+' '+text).trim();target.inp.value=base;if(target.inp.id==='q')runSearch()});
- d.onState(({state})=>{const on=state==='listening';for(const m of ['#smic','#amic']){const b=$(m),me=target&&target.btn===b&&on;b.classList.toggle('on',me);b.setAttribute('aria-pressed',me)}
+ d.onState(({state})=>{const on=state==='listening';for(const m of ['#smic']){const b=$(m),me=target&&target.btn===b&&on;b.classList.toggle('on',me);b.setAttribute('aria-pressed',me)}
   if(!on&&target){const t=target;target=null;if(t.inp.id==='q')runSearch();$('#sstat').dataset.v=''}});
 }).catch(()=>{});
 function voice(btn,inp,replace){if(!dict||saidNo)return;
  if(target&&target.btn===btn){dict.stop().catch(()=>{});return}
  if(target)dict.stop().catch(()=>{});
  target={btn,inp};base=replace?'':inp.value.trim();if(replace)inp.value='';
- dict.start().catch(e=>{target=null;if(e?.code==='not_granted'){saidNo=true;$('#smic').hidden=$('#amic').hidden=true}
-  const st=inp.id==='q'?'#sstat':'#astat';$(st).textContent=e?.code==='not_granted'?'Voice search is off. You can still type.':'Voice didn’t start. Tap the microphone to try again.'})}
+ dict.start().catch(e=>{target=null;if(e?.code==='not_granted'){saidNo=true;$('#smic').hidden=true}
+  $('#sstat').textContent=e?.code==='not_granted'?'Voice search is off. You can still type.':'Voice didn’t start. Tap the microphone to try again.'})}
 $('#smic').onclick=()=>{show('search');voice($('#smic'),$('#q'),true)};
-$('#amic').onclick=()=>voice($('#amic'),$('#aq'),false);
-$('#aq').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();$('#aform').requestSubmit()}});
 
 /* ---------- load: the manual text comes from the phone when it's there ---------- */
 (async()=>{try{const st=initStore();let txt=null;
