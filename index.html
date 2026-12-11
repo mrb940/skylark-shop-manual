@@ -58,6 +58,10 @@ body.home .hd{padding-top:calc(env(safe-area-inset-top) + 30px);padding-bottom:2
 body.home .hd h1{display:block;margin:12px 0 0;font-size:clamp(34px,9.5vw,46px);line-height:1;font-weight:800;letter-spacing:-.025em}
 body.home .hd br{display:inline}
 body.home .yr{font-size:26px;padding:12px 20px}
+.yr .emb{display:none}
+body.home .yr{display:inline-flex;align-items:center;justify-content:space-between;gap:6px;box-sizing:border-box;min-width:var(--skw,0px);padding:8px 8px 8px 16px}
+body.home .yr span{padding:4px 0}
+body.home .yr .emb{display:block;width:36px;height:36px;flex:none}
 body.home .car{display:block}
 @media(min-width:620px){.car{width:260px;right:12px}.sun{right:-40px;width:330px;height:160px}}
 main{max-width:calc(860px + 2*max(5vw,16px));margin:0 auto;padding:6px max(5vw,16px) calc(110px + env(safe-area-inset-bottom))}
@@ -97,7 +101,10 @@ mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
 .chip,.res button,.plist button,summary,.ib,.go,.mic{transition:background-color .15s ease-out}
 </style>
 <header class="hd">
-  <span class="sun" aria-hidden="true"></span><svg class="car" viewBox="0 0 396 118" aria-hidden="true"><g transform="translate(-72 -150)"><path d="M 79 200 C 79.5 195.5, 82 193.2, 90 192.2 C 120 189.2, 150 187.5, 175 186 C 187 185.2, 200 167, 215 161.5 C 222 158.5, 228 158, 240 158 L 307 158 C 313 158, 316 159, 319 161.5 L 346 183 C 348 185, 350 185.5, 354 185.5 C 390 186, 418 188, 438 191.8 C 452 194.6, 460 199.5, 462.3 208 L 463 224 C 463 229, 460 232, 455 232 L 435 232 C 430 220, 421 214, 407 214 C 392 214, 382 218, 375 226 C 370.6 231, 366.5 235.5, 363 239 L 214 239 C 210 224, 200 215, 183 215 C 163 215, 149 223, 141 232 C 125 232, 105 230.8, 92 229.3 C 85 228.4, 80.5 226, 79.6 220 Z"/><path d="M 217 186 L 236 163.5 C 237 162.5, 238 162, 240 162 L 253.5 162 L 253.5 186 Z"/><path d="M 259 162 L 310 162 C 312 162, 313 162.5, 314 163.5 L 343 186 L 259 186 Z"/><path d="M 310.5 162 L 317 186"/><path d="M 90 207.3 C 185 205.5, 330 205.5, 450 207.8"/><circle cx="181.5" cy="238.5" r="23.5"/><circle cx="181.5" cy="238.5" r="6.5"/><circle cx="407.5" cy="238.5" r="23.5"/><circle cx="407.5" cy="238.5" r="6.5"/></g></svg><div class="in"><span class="yr">1965</span><h1>Skylark<br> Shop Manual</h1></div>
+  <span class="sun" aria-hidden="true"></span><svg class="car" viewBox="0 0 396 118" aria-hidden="true"><g transform="translate(-72 -150)"><path d="M 79 200 C 79.5 195.5, 82 193.2, 90 192.2 C 120 189.2, 150 187.5, 175 186 C 187 185.2, 200 167, 215 161.5 C 222 158.5, 228 158, 240 158 L 307 158 C 313 158, 316 159, 319 161.5 L 346 183 C 348 185, 350 185.5, 354 185.5 C 390 186, 418 188, 438 191.8 C 452 194.6, 460 199.5, 462.3 208 L 463 224 C 463 229, 460 232, 455 232 L 435 232 C 430 220, 421 214, 407 214 C 392 214, 382 218, 375 226 C 370.6 231, 366.5 235.5, 363 239 L 214 239 C 210 224, 200 215, 183 215 C 163 215, 149 223, 141 232 C 125 232, 105 230.8, 92 229.3 C 85 228.4, 80.5 226, 79.6 220 Z"/><path d="M 217 186 L 236 163.5 C 237 162.5, 238 162, 240 162 L 253.5 162 L 253.5 186 Z"/><path d="M 259 162 L 310 162 C 312 162, 313 162.5, 314 163.5 L 343 186 L 259 186 Z"/><path d="M 310.5 162 L 317 186"/><path d="M 90 207.3 C 185 205.5, 330 205.5, 450 207.8"/><circle cx="181.5" cy="238.5" r="23.5"/><circle cx="181.5" cy="238.5" r="6.5"/><circle cx="407.5" cy="238.5" r="23.5"/><circle cx="407.5" cy="238.5" r="6.5"/></g></svg><div class="in"><span class="yr"><span>1965</span><svg class="emb" viewBox="40 40 1120 1120" aria-hidden="true"><circle cx="600" cy="600" r="560" fill="#c4202e"/>
+  <circle cx="600" cy="600" r="535" fill="none" stroke="#8f1520" stroke-width="5"/>
+  <circle cx="600" cy="600" r="522" fill="none" stroke="#e0505a" stroke-width="3" opacity=".6"/>
+  <path fill="#0f2f2c" transform="translate(97.2 413.3) scale(0.8450)" d="M240 56 L1126 47 Q1144 47 1130 57 L870 197 Q819 223 785 267 L586 524 Q572 546 561 522 L468 274 Q452 242 420 236 L232 202 C190 195 150 198 115 214 C90 225 72 236 60 237 Q47 237 53 217 C70 170 105 108 150 74 C175 60 205 56 240 56 Z"/></svg></span><h1>Skylark<br> Shop Manual</h1></div>
 </header>
 <nav class="tabs" role="tablist" aria-label="Sections">
   <button class="tab" role="tab" data-v="search" aria-selected="true"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></i>Search</button>
@@ -439,6 +446,10 @@ function voice(btn,inp,replace){if(!dict||saidNo)return;
  dict.start().catch(e=>{target=null;if(e?.code==='not_granted'){saidNo=true;$('#smic').hidden=true}
   $('#sstat').textContent=e?.code==='not_granted'?'Voice search is off. You can still type.':'Voice didn’t start. Tap the microphone to try again.'})}
 $('#smic').onclick=()=>{show('search');voice($('#smic'),$('#q'),true)};
+
+/* ---------- 1965 badge spans the width of "Skylark" ---------- */
+function fitBadge(){const t=document.querySelector('.hd h1')?.firstChild;if(!t||t.nodeType!==3)return;const r=document.createRange();r.selectNodeContents(t);const w=r.getBoundingClientRect().width;if(w)document.documentElement.style.setProperty('--skw',Math.round(w)+'px')}
+fitBadge();document.fonts?.ready.then(fitBadge);addEventListener('resize',fitBadge);
 
 /* ---------- load: the manual text comes from the phone when it's there ---------- */
 (async()=>{try{const st=initStore();let txt=null;
