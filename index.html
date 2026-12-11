@@ -59,7 +59,7 @@ body.home .hd h1{display:block;margin:12px 0 0;font-size:clamp(34px,9.5vw,46px);
 body.home .hd br{display:inline}
 body.home .yr{font-size:26px;padding:12px 20px}
 .yr .emb{display:none}
-body.home .yr{display:inline-flex;align-items:center;justify-content:space-between;gap:6px;box-sizing:border-box;min-width:var(--skw,0px);padding:8px 8px 8px 16px}
+body.home .yr{display:inline-flex;align-items:center;justify-content:space-between;gap:6px;box-sizing:border-box;padding:8px 8px 8px 16px}
 body.home .yr span{padding:4px 0}
 body.home .yr .emb{display:block;width:36px;height:36px;flex:none}
 body.home .car{display:block}
@@ -446,10 +446,6 @@ function voice(btn,inp,replace){if(!dict||saidNo)return;
  dict.start().catch(e=>{target=null;if(e?.code==='not_granted'){saidNo=true;$('#smic').hidden=true}
   $('#sstat').textContent=e?.code==='not_granted'?'Voice search is off. You can still type.':'Voice didn’t start. Tap the microphone to try again.'})}
 $('#smic').onclick=()=>{show('search');voice($('#smic'),$('#q'),true)};
-
-/* ---------- 1965 badge spans the width of "Skylark" ---------- */
-function fitBadge(){const t=document.querySelector('.hd h1')?.firstChild;if(!t||t.nodeType!==3)return;const r=document.createRange();r.selectNodeContents(t);const w=r.getBoundingClientRect().width;if(w)document.documentElement.style.setProperty('--skw',Math.round(w)+'px')}
-fitBadge();document.fonts?.ready.then(fitBadge);addEventListener('resize',fitBadge);
 
 /* ---------- load: the manual text comes from the phone when it's there ---------- */
 (async()=>{try{const st=initStore();let txt=null;
