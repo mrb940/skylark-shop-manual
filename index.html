@@ -369,7 +369,7 @@ function renderPage(){const p=cur,b=$('#vbody');b.scrollTop=0;
    .catch(()=>{if(cur===p)b.innerHTML=navigator.onLine===false?'<p class="vtext">This page’s scan isn’t saved on your phone yet, and there’s no signal. Tap Text to read the page. Next time you have signal, use Save all page scans on the Search tab.</p>':'<p class="vtext">The page image didn’t load. Check your signal and tap the page again, or tap Text to read it.</p>'})}}
 /* ---------- offline storage (IndexedDB; service workers aren't allowed in artifacts) ----------
    Bump DATA_VER whenever data.json changes and IMG_VER whenever img/*.json change, so phones refresh their copy. */
-const DATA_VER='08b7e274',IMG_VER='1',SCAN_MB=38;
+const DATA_VER='09e91863',IMG_VER='2',SCAN_MB=38;
 const idb={db:null,
  open(){return this.db??=new Promise((ok,no)=>{try{const r=indexedDB.open('skylark-manual',1);r.onupgradeneeded=()=>{const d=r.result;d.createObjectStore('kv');d.createObjectStore('img')};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error);r.onblocked=()=>no(0)}catch(e){no(e)}})},
  async tx(st,mode,fn){const d=await this.open();return new Promise((ok,no)=>{const t=d.transaction(st,mode),r=fn(t.objectStore(st));let out;if(r)r.onsuccess=()=>out=r.result;t.oncomplete=()=>ok(out);t.onerror=t.onabort=()=>no(t.error)})},
