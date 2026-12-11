@@ -13,13 +13,13 @@
 <meta name="apple-mobile-web-app-title" content="Skylark Manual">
 <meta name="claude:search" content="A phone lookup app for the 1965 Buick Special and Skylark chassis service manual and the 1965 Fisher Body service manual. Search every page, browse by group, read a quick sheet of torque values, capacities and tune-up specs. Friendly 1960s brochure look in mint, coral and a golden sunburst behind an outline of a 1965 coupe, with soft rounded cards and a thumb-reach tab bar at the bottom; each result opens the scanned factory page. Keeps the manual on the phone for use with no signal.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: everyday tool for the garage, quick and friendly, used one-handed with greasy thumbs.
    IDEA: a 1965 dealer brochure: mint paper, coral and a golden sunburst, rounded friendly lettering.
    PICTURE: the scanned factory page, opened full-screen from every result; the coupe outline on a sunburst heads the home screen.
    COLOUR: mint ground, deep green ink, coral for actions, mustard for the selected tab and sunburst; one fixed palette, also in dark mode.
-   TYPE: Outfit throughout, heavy and tight for titles.
+   TYPE: Anton (uppercase, like the 1965 manual covers) for titles; Barlow Semi Condensed for text.
    LAYOUT: title and sunburst on the mint ground, floating search card, white cards below, tab bar fixed at the bottom for thumbs. */
 :root{color-scheme:light;
  --bg:#cfe8df;--ink:#0f2f2c;--mute:#48635f;
@@ -31,8 +31,9 @@
 :root,:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-weight:700;letter-spacing:-.015em}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Barlow Semi Condensed",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.01em}
+h1,.vh{text-transform:uppercase}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -45,21 +46,23 @@ input,textarea{caret-color:var(--red)}
 <style>
 .hd{position:relative;overflow:hidden;color:var(--ink);background:var(--bg);padding:calc(env(safe-area-inset-top) + 14px) max(5vw,16px) 14px}
 .hd .in{max-width:860px;margin:0 auto;position:relative}
-.yr{display:inline-block;font:700 13px/1 Outfit,sans-serif;padding:6px 10px;border-radius:99px;background:var(--sun);color:var(--sunink);vertical-align:middle}
+.yr{display:inline-block;font:400 14px/1 Anton,Impact,sans-serif;letter-spacing:.03em;padding:6px 10px;border-radius:99px;background:var(--sun);color:var(--sunink);vertical-align:middle}
 .hd h1{margin:0;font-size:20px;line-height:1.05;display:inline;vertical-align:middle;margin-left:8px}
 .hd br{display:none}
-.car{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 26px);width:196px;pointer-events:none;display:none}
+.car{position:absolute;right:16px;top:calc(env(safe-area-inset-top) + 30px);width:121px;height:36px;padding:8px 18px;box-sizing:content-box;background:var(--sun);border-radius:99px;pointer-events:none;display:none}
 .hd .in>*{position:relative;z-index:1}
 .hd>.car{position:absolute;z-index:1}
 .sun{position:absolute;right:-90px;top:-30px;width:270px;height:140px;background:var(--sun);border-radius:50%/60% 60% 40% 40%;transform:rotate(-12deg);display:none;z-index:0}
-body.home .sun{display:block}
-.car path,.car circle{fill:none;stroke:#0f2f2c;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round}
+.car path,.car circle{fill:none;stroke:#0f2f2c;stroke-width:5.6;stroke-linejoin:round;stroke-linecap:round}
 body.home .hd{padding-top:calc(env(safe-area-inset-top) + 30px);padding-bottom:24px}
-body.home .hd h1{display:block;margin:12px 0 0;font-size:clamp(34px,9.5vw,46px);line-height:1;font-weight:800;letter-spacing:-.025em}
+body.home .hd h1{display:block;margin:12px 0 0;font-size:clamp(34px,9.5vw,46px);line-height:1.02;font-weight:400;letter-spacing:.01em}
 body.home .hd br{display:inline}
 body.home .yr{font-size:26px;padding:12px 20px}
+.yr .emb{display:none}
+body.home .yr{display:inline-flex;align-items:center;justify-content:space-between;gap:6px;box-sizing:border-box;padding:8px 8px 8px 16px}
+body.home .yr span{padding:4px 0}
+body.home .yr .emb{display:block;width:36px;height:36px;flex:none}
 body.home .car{display:block}
-@media(min-width:620px){.car{width:260px;right:12px}.sun{right:-40px;width:330px;height:160px}}
 main{max-width:calc(860px + 2*max(5vw,16px));margin:0 auto;padding:6px max(5vw,16px) calc(110px + env(safe-area-inset-bottom))}
 .view[hidden]{display:none}
 .vh{font-size:28px;margin:4px 0 6px;line-height:1.1}
@@ -79,9 +82,9 @@ main{max-width:calc(860px + 2*max(5vw,16px));margin:0 auto;padding:6px max(5vw,1
 .res li.note{padding:14px 16px}
 .res button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;min-height:72px}
 .res button:active{background:var(--soft)}
-.pg{flex:none;width:58px;min-height:54px;border-radius:var(--rs);display:grid;place-content:center;text-align:center;background:var(--tile);color:var(--tileink);font:700 16px/1.05 Outfit,sans-serif;padding:6px 2px}
+.pg{flex:none;width:58px;min-height:54px;border-radius:var(--rs);display:grid;place-content:center;text-align:center;background:var(--tile);color:var(--tileink);font:700 16px/1.05 "Barlow Semi Condensed",sans-serif;padding:6px 2px}
 .pg.b{background:var(--red);color:var(--redink)}
-.pg small{display:block;font:500 10.5px Outfit,sans-serif;opacity:.85;margin-top:3px}
+.pg small{display:block;font:500 10.5px "Barlow Semi Condensed",sans-serif;opacity:.85;margin-top:3px}
 .rb{flex:1}
 .rt{font-weight:650;line-height:1.25}
 .rs{color:var(--mute);font-size:14.5px;margin-top:3px;overflow-wrap:anywhere;line-height:1.4}
@@ -97,7 +100,10 @@ mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
 .chip,.res button,.plist button,summary,.ib,.go,.mic{transition:background-color .15s ease-out}
 </style>
 <header class="hd">
-  <span class="sun" aria-hidden="true"></span><svg class="car" viewBox="0 0 396 118" aria-hidden="true"><g transform="translate(-72 -150)"><path d="M 79 200 C 79.5 195.5, 82 193.2, 90 192.2 C 120 189.2, 150 187.5, 175 186 C 187 185.2, 200 167, 215 161.5 C 222 158.5, 228 158, 240 158 L 307 158 C 313 158, 316 159, 319 161.5 L 346 183 C 348 185, 350 185.5, 354 185.5 C 390 186, 418 188, 438 191.8 C 452 194.6, 460 199.5, 462.3 208 L 463 224 C 463 229, 460 232, 455 232 L 435 232 C 430 220, 421 214, 407 214 C 392 214, 382 218, 375 226 C 370.6 231, 366.5 235.5, 363 239 L 214 239 C 210 224, 200 215, 183 215 C 163 215, 149 223, 141 232 C 125 232, 105 230.8, 92 229.3 C 85 228.4, 80.5 226, 79.6 220 Z"/><path d="M 217 186 L 236 163.5 C 237 162.5, 238 162, 240 162 L 253.5 162 L 253.5 186 Z"/><path d="M 259 162 L 310 162 C 312 162, 313 162.5, 314 163.5 L 343 186 L 259 186 Z"/><path d="M 310.5 162 L 317 186"/><path d="M 90 207.3 C 185 205.5, 330 205.5, 450 207.8"/><circle cx="181.5" cy="238.5" r="23.5"/><circle cx="181.5" cy="238.5" r="6.5"/><circle cx="407.5" cy="238.5" r="23.5"/><circle cx="407.5" cy="238.5" r="6.5"/></g></svg><div class="in"><span class="yr">1965</span><h1>Skylark<br> Shop Manual</h1></div>
+  <span class="sun" aria-hidden="true"></span><svg class="car" viewBox="0 0 396 118" aria-hidden="true"><g transform="translate(-72 -150)"><path d="M 79 200 C 79.5 195.5, 82 193.2, 90 192.2 C 120 189.2, 150 187.5, 175 186 C 187 185.2, 200 167, 215 161.5 C 222 158.5, 228 158, 240 158 L 307 158 C 313 158, 316 159, 319 161.5 L 346 183 C 348 185, 350 185.5, 354 185.5 C 390 186, 418 188, 438 191.8 C 452 194.6, 460 199.5, 462.3 208 L 463 224 C 463 229, 460 232, 455 232 L 435 232 C 430 220, 421 214, 407 214 C 392 214, 382 218, 375 226 C 370.6 231, 366.5 235.5, 363 239 L 214 239 C 210 224, 200 215, 183 215 C 163 215, 149 223, 141 232 C 125 232, 105 230.8, 92 229.3 C 85 228.4, 80.5 226, 79.6 220 Z"/><path d="M 217 186 L 236 163.5 C 237 162.5, 238 162, 240 162 L 253.5 162 L 253.5 186 Z"/><path d="M 259 162 L 310 162 C 312 162, 313 162.5, 314 163.5 L 343 186 L 259 186 Z"/><path d="M 310.5 162 L 317 186"/><path d="M 90 207.3 C 185 205.5, 330 205.5, 450 207.8"/><circle cx="181.5" cy="238.5" r="23.5"/><circle cx="181.5" cy="238.5" r="6.5"/><circle cx="407.5" cy="238.5" r="23.5"/><circle cx="407.5" cy="238.5" r="6.5"/></g></svg><div class="in"><span class="yr"><span>1965</span><svg class="emb" viewBox="40 40 1120 1120" aria-hidden="true"><circle cx="600" cy="600" r="560" fill="#c4202e"/>
+  <circle cx="600" cy="600" r="535" fill="none" stroke="#8f1520" stroke-width="5"/>
+  <circle cx="600" cy="600" r="522" fill="none" stroke="#e0505a" stroke-width="3" opacity=".6"/>
+  <path fill="#0f2f2c" transform="translate(97.2 413.3) scale(0.8450)" d="M240 56 L1126 47 Q1144 47 1130 57 L870 197 Q819 223 785 267 L586 524 Q572 546 561 522 L468 274 Q452 242 420 236 L232 202 C190 195 150 198 115 214 C90 225 72 236 60 237 Q47 237 53 217 C70 170 105 108 150 74 C175 60 205 56 240 56 Z"/></svg></span><h1>Skylark<br> Shop Manual</h1></div>
 </header>
 <nav class="tabs" role="tablist" aria-label="Sections">
   <button class="tab" role="tab" data-v="search" aria-selected="true"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></i>Search</button>
