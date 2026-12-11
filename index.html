@@ -24,7 +24,7 @@
 :root{color-scheme:light;
  --bg:#cfe8df;--ink:#0f2f2c;--mute:#48635f;
  --card:#ffffff;--line:#e1ece8;--soft:#e4f3ee;
- --red:#d0442f;--redink:#fff;--redtext:#c2402e;--sun:#f4b73a;--sunink:#3b2600;
+ --red:#c4202e;--redink:#fff;--redtext:#c4202e;--sun:#f4b73a;--sunink:#3b2600;
  --tile:#0f2f2c;--tileink:#fff;
  --chipbg:#ffffff;--hl:#ffe58a;
  --r:24px;--rs:16px}
@@ -54,6 +54,7 @@ input,textarea{caret-color:var(--red)}
 .hd>.car{position:absolute;z-index:1}
 .sun{position:absolute;right:-90px;top:-30px;width:270px;height:140px;background:var(--sun);border-radius:50%/60% 60% 40% 40%;transform:rotate(-12deg);display:none;z-index:0}
 .car path,.car circle{fill:none;stroke:#0f2f2c;stroke-width:5.6;stroke-linejoin:round;stroke-linecap:round}
+.car circle[r="6.5"]{fill:var(--red)}
 body.home .hd{padding-top:calc(env(safe-area-inset-top) + 30px);padding-bottom:24px}
 body.home .hd h1{display:block;margin:12px 0 0;font-size:clamp(34px,9.5vw,46px);line-height:1.02;font-weight:400;letter-spacing:.01em}
 body.home .hd br{display:inline}
