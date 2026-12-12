@@ -1,2 +1,2 @@
-{"name":"1965 Skylark Shop Manual","short_name":"Skylark Manual","start_url":"./","scope":"./","display":"standalone","background_color":"#cfe8df","theme_color":"#cfe8df",
- "icons":[{"src":"emblem-icon-192.png","sizes":"192x192","type":"image/png"},{"src":"emblem-icon-512.png","sizes":"512x512","type":"image/png"},{"src":"emblem-icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"},{"src":"emblem-icon.svg","sizes":"any","type":"image/svg+xml"}]}
+{"name":"1965 Skylark Shop Manual","short_name":"Skylark Manual","start_url":"./","scope":"./","display":"standalone","background_color":"#cfe0f0","theme_color":"#cfe0f0",
+ "icons":[{"src":"skylark-icon-192.png","sizes":"192x192","type":"image/png"},{"src":"skylark-icon-512.png","sizes":"512x512","type":"image/png"},{"src":"skylark-icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"},{"src":"skylark-icon.svg","sizes":"any","type":"image/svg+xml"}]}

@@ -1,7 +1,7 @@
 // Keeps the app shell (page, icons, fonts) on the phone so it opens with no signal.
 // The manual text and page scans are kept in IndexedDB by index.html itself.
-const V='shell-12';
-const SHELL=['./','index.html','manifest.webmanifest','emblem-icon.svg','emblem-icon-64.png','emblem-icon-180.png','emblem-icon-192.png','emblem-icon-512.png'];
+const V='shell-13';
+const SHELL=['./','index.html','manifest.webmanifest','skylark-icon.svg','skylark-icon-64.png','skylark-icon-180.png','skylark-icon-192.png','skylark-icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='fonts').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 function timeout(ms){return new Promise((_,no)=>setTimeout(()=>no(new Error('slow')),ms))}
