@@ -97,7 +97,7 @@ mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
  .chip:hover,.pref:hover{background:var(--soft)}.seg .chip:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--card) 50%,transparent);color:var(--ink)}
  .tab:hover{color:var(--ink)}.tab:not([aria-selected=true]):hover i{background:var(--soft)}
  .ib:not(:disabled):not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--soft) 92%,var(--ink) 8%)}#vclose:hover{background:var(--soft)}
- .go:not(:disabled):hover,.mic:not(.x):hover{background:color-mix(in srgb,var(--red) 88%,#000)}.mic.x:hover{background:color-mix(in srgb,var(--soft) 90%,var(--ink) 10%)}}
+ .go:not(:disabled):hover{background:color-mix(in srgb,var(--red) 88%,#000)}.mic:not(.x):hover{background:color-mix(in srgb,var(--ink) 85%,#fff)}.mic.x:hover{background:color-mix(in srgb,var(--soft) 90%,var(--ink) 10%)}}
 .chip,.res button,.plist button,summary,.ib,.go,.mic{transition:background-color .15s ease-out}
 </style>
 <header class="hd">
@@ -118,10 +118,10 @@ mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
 .field>svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round}
 .field input{flex:1;min-width:0;height:48px;border:0;background:none;padding:0 4px;font-size:17px;outline:none}
 .field:focus-within{border-color:var(--red)}
-.mic{width:48px;height:48px;border-radius:var(--rs);display:grid;place-items:center;flex:none;background:var(--red);color:var(--redink)}
+.mic{width:48px;height:48px;border-radius:var(--rs);display:grid;place-items:center;flex:none;background:var(--ink);color:#fff}
 .mic[hidden]{display:none}.mic svg{width:22px;height:22px}
 .mic.x{background:var(--soft);color:var(--ink)}
-.mic.on{animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--red) 25%,transparent)}}
+.mic.on{animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--ink) 25%,transparent)}}
 #q::-webkit-search-cancel-button{display:none}#q:placeholder-shown~#sclear{display:none}
 .seg{display:flex;background:var(--soft);border-radius:18px;padding:4px;margin:14px 0 4px}
 .seg .chip{flex:1;background:none;color:var(--mute);border-radius:10px;min-height:42px;padding:6px 4px;font-weight:600}
