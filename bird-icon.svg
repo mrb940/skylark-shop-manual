@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="40 40 1120 1120">
   <title>Buick Special bird emblem</title>
-  <circle cx="600" cy="600" r="560" fill="#c4202e"/>
-  <circle cx="600" cy="600" r="535" fill="none" stroke="#8f1520" stroke-width="5"/>
-  <circle cx="600" cy="600" r="522" fill="none" stroke="#e0505a" stroke-width="3" opacity=".6"/>
+  <circle cx="600" cy="600" r="560" fill="#ff6347"/>
+  <circle cx="600" cy="600" r="535" fill="none" stroke="#c9452f" stroke-width="5"/>
+  <circle cx="600" cy="600" r="522" fill="none" stroke="#ff8f7a" stroke-width="3" opacity=".6"/>
   <path fill="#0f2340" transform="translate(97.2 413.3) scale(0.8450)" d="M240 56 L1126 47 Q1144 47 1130 57 L870 197 Q819 223 785 267 L586 524 Q572 546 561 522 L468 274 Q452 242 420 236 L232 202 C190 195 150 198 115 214 C90 225 72 236 60 237 Q47 237 53 217 C70 170 105 108 150 74 C175 60 205 56 240 56 Z"/>
 </svg>
