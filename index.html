@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#cfe0f0">
+<meta name="theme-color" content="#ffffff">
 <title>1965 Skylark Shop Manual</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="bird-icon.svg" type="image/svg+xml">
@@ -11,71 +11,32 @@
 <link rel="apple-touch-icon" href="bird-icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Skylark Manual">
-<meta name="claude:search" content="A phone lookup app for the 1965 Buick Special and Skylark chassis service manual and the 1965 Fisher Body service manual. Search every page, browse by group, read a quick sheet of torque values, capacities and tune-up specs. Friendly 1960s brochure look in mint, coral and a golden sunburst behind an outline of a 1965 coupe, with soft rounded cards and a thumb-reach tab bar at the bottom; each result opens the scanned factory page. Keeps the manual on the phone for use with no signal.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Semi+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="A phone lookup app for the 1965 Buick Special and Skylark chassis service manual and the 1965 Fisher Body service manual. Search every page, browse by group, read a quick sheet of torque values, capacities and tune-up specs. Each result opens the scanned factory page. Keeps the manual on the phone for use with no signal.">
 <style>
-/* VOICE: everyday tool for the garage, quick and friendly, used one-handed with greasy thumbs.
-   IDEA: a 1965 dealer brochure: mint paper, coral and a golden sunburst, rounded friendly lettering.
-   PICTURE: the scanned factory page, opened full-screen from every result; the coupe outline on a sunburst heads the home screen.
-   COLOUR: mint ground, deep green ink, coral for actions, mustard for the selected tab and sunburst; one fixed palette, also in dark mode.
-   TYPE: Anton (uppercase, like the 1965 manual covers) for titles; Barlow Semi Condensed for text.
-   LAYOUT: title and sunburst on the mint ground, floating search card, white cards below, tab bar fixed at the bottom for thumbs. */
-:root{color-scheme:light;
- --bg:#cfe0f0;--ink:#0f2340;--mute:#485a72;
- --card:#ffffff;--line:#e1e9f2;--soft:#e4eef9;
- --red:#ff0000;--redink:#fff;--redtext:#ff0000;--sun:#f4b73a;--sunink:#3b2600;
- --tile:#0f2340;--tileink:#fff;
- --chipbg:#ffffff;--hl:#ffe58a;
- --r:24px;--rs:16px}
+:root{color-scheme:light;--bg:#fff;--ink:#262626;--mute:#626262;--card:#fff;--line:#e6e6e6;--soft:#f7f7f7;
+ --primary:#1c69d4;--active:#0653b6;--tile:#1a2129;--tileink:#fff;--chipbg:#fff;--hl:#cde3ff;
+ --r:2px;--rs:2px;--width:1080px;--gutter:max(5vw,16px)}
 :root,:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Barlow Semi Condensed",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-h1,h2,h3{font-family:Anton,Impact,"Arial Narrow",sans-serif;font-weight:400;letter-spacing:.01em}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Segoe UI",Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-weight:700;letter-spacing:-.025em}
 h1,.vh{text-transform:uppercase}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
-::selection{background:var(--red);color:#fff}
-input,textarea{caret-color:var(--red)}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+::selection{background:var(--primary);color:#fff}
+input,textarea{caret-color:var(--primary)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="manual.css">
 </head>
 <body>
 <style>
-.hd{position:relative;overflow:hidden;color:var(--ink);background:var(--bg);padding:calc(env(safe-area-inset-top) + 14px) max(5vw,16px) 14px}
-.hd .in{max-width:860px;margin:0 auto;position:relative}
-.yr{display:inline-block;font:400 14px/1 Anton,Impact,sans-serif;letter-spacing:.03em;padding:6px 10px;border-radius:99px;background:#fff;color:var(--ink);vertical-align:middle}
-.hd h1{margin:0;font-size:20px;line-height:1.05;display:inline;vertical-align:middle;margin-left:8px}
-.hd br{display:none}
-.car{position:absolute;right:calc(max(5vw,16px) + max(0px,(100% - 2*max(5vw,16px) - 860px)/2));top:calc(env(safe-area-inset-top) + 30px);width:121px;height:36px;padding:8px 18px;box-sizing:content-box;background:#fff;border-radius:99px;pointer-events:none;display:none}
-.hd .in>*{position:relative;z-index:1}
-.hd>.car{position:absolute;z-index:1}
-.sun{position:absolute;right:-90px;top:-30px;width:270px;height:140px;background:var(--sun);border-radius:50%/60% 60% 40% 40%;transform:rotate(-12deg);display:none;z-index:0}
-.car path,.car circle{fill:none;stroke:#0f2340;stroke-width:5.6;stroke-linejoin:round;stroke-linecap:round}
-.car circle[r="6.5"]{fill:var(--red)}
-body.home .hd{padding-top:calc(env(safe-area-inset-top) + 30px);padding-bottom:14px}
-body.home .hd h1{display:block;margin:22px 0 0;font-size:clamp(34px,9.5vw,46px);line-height:1.02;font-weight:400;letter-spacing:.01em}
-body.home .hd br{display:inline}
-body.home .yr{font-size:26px;padding:12px 20px}
-.yr .emb{display:none}
-body.home .yr{display:inline-flex;align-items:center;justify-content:space-between;gap:6px;box-sizing:border-box;padding:8px 8px 8px 16px}
-body.home .yr span{padding:4px 0}
-body.home .yr .emb{display:block;width:36px;height:36px;flex:none}
-body.home .car{display:block}
-main{max-width:calc(860px + 2*max(5vw,16px));margin:0 auto;padding:6px max(5vw,16px) calc(110px + env(safe-area-inset-bottom))}
 .view[hidden]{display:none}
 .vh{font-size:28px;margin:4px 0 6px;line-height:1.1}
 .lede{color:var(--mute);margin:0 0 14px;max-width:62ch}
 .note{color:var(--mute);font-size:14px}
-/* bottom tab bar */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;justify-content:center;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left)) calc(6px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-right))}
-.tab{flex:1;max-width:160px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;justify-content:center;font-size:13px;font-weight:600;color:var(--mute)}
-.tab i{display:grid;place-items:center;width:60px;height:32px;border-radius:99px;transition:background .2s}
-.tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tab[aria-selected=true]{color:var(--ink)}
-.tab[aria-selected=true] i{background:var(--red);color:#fff}
 /* shared list rows */
 .res{list-style:none;margin:0;padding:0;background:var(--card);border:0;border-radius:var(--r);overflow:hidden}
 .res:empty{display:none}
@@ -83,72 +44,68 @@ main{max-width:calc(860px + 2*max(5vw,16px));margin:0 auto;padding:6px max(5vw,1
 .res li.note{padding:14px 16px}
 .res button{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;min-height:72px}
 .res button:active{background:var(--soft)}
-.pg{flex:none;width:58px;min-height:54px;border-radius:var(--rs);display:grid;place-content:center;text-align:center;background:var(--tile);color:var(--tileink);font:700 16px/1.05 "Barlow Semi Condensed",sans-serif;padding:6px 2px}
-.pg.b{background:var(--red);color:var(--redink)}
-.pg small{display:block;font:500 10.5px "Barlow Semi Condensed",sans-serif;opacity:.85;margin-top:3px}
+.pg{flex:none;width:58px;min-height:54px;border-radius:var(--rs);display:grid;place-content:center;text-align:center;background:var(--tile);color:var(--tileink);font:700 16px/1.05 "Segoe UI",Arial,sans-serif;padding:6px 2px}
+.pg.b{background:var(--primary);color:#fff}
+.pg small{display:block;font:500 10.5px "Segoe UI",Arial,sans-serif;opacity:.85;margin-top:3px}
 .rb{flex:1}
 .rt{font-weight:650;line-height:1.25}
 .rs{color:var(--mute);font-size:14.5px;margin-top:3px;overflow-wrap:anywhere;line-height:1.4}
 .chev{flex:none;width:18px;height:18px;fill:none;stroke:var(--mute);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
-.chip{min-height:42px;border-radius:99px;background:var(--chipbg);color:var(--ink);padding:8px 16px;font-size:15px;font-weight:500}
+.chip{min-height:42px;border-radius:2px;background:var(--chipbg);color:var(--ink);padding:8px 16px;font-size:15px;font-weight:500}
 .chip:active{filter:brightness(.95)}
 @media(hover:hover){.res button:hover,.plist button:hover,summary:hover{background:color-mix(in srgb,var(--soft) 55%,var(--card))}
  .chip:hover,.pref:hover{background:var(--soft)}.seg .chip:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--card) 50%,transparent);color:var(--ink)}
  .tab:hover{color:var(--ink)}.tab:not([aria-selected=true]):hover i{background:var(--soft)}
  .ib:not(:disabled):not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--soft) 92%,var(--ink) 8%)}#vclose:hover{background:var(--soft)}
- .go:not(:disabled):hover{background:color-mix(in srgb,var(--red) 88%,#000)}.mic:not(.x):hover{background:color-mix(in srgb,var(--ink) 85%,#fff)}.mic.x:hover{background:color-mix(in srgb,var(--soft) 90%,var(--ink) 10%)}}
+ .go:not(:disabled):hover{background:color-mix(in srgb,var(--primary) 88%,#000)}.mic:not(.x):hover{background:color-mix(in srgb,var(--ink) 85%,#fff)}.mic.x:hover{background:color-mix(in srgb,var(--soft) 90%,var(--ink) 10%)}}
 .chip,.res button,.plist button,summary,.ib,.go,.mic{transition:background-color .15s ease-out}
 </style>
-<header class="hd">
-  <span class="sun" aria-hidden="true"></span><svg class="car" viewBox="0 0 396 118" aria-hidden="true"><g transform="translate(-72 -150)"><path d="M 79 200 C 79.5 195.5, 82 193.2, 90 192.2 C 120 189.2, 150 187.5, 175 186 C 187 185.2, 200 167, 215 161.5 C 222 158.5, 228 158, 240 158 L 307 158 C 313 158, 316 159, 319 161.5 L 346 183 C 348 185, 350 185.5, 354 185.5 C 390 186, 418 188, 438 191.8 C 452 194.6, 460 199.5, 462.3 208 L 463 224 C 463 229, 460 232, 455 232 L 435 232 C 430 220, 421 214, 407 214 C 392 214, 382 218, 375 226 C 370.6 231, 366.5 235.5, 363 239 L 214 239 C 210 224, 200 215, 183 215 C 163 215, 149 223, 141 232 C 125 232, 105 230.8, 92 229.3 C 85 228.4, 80.5 226, 79.6 220 Z"/><path d="M 217 186 L 236 163.5 C 237 162.5, 238 162, 240 162 L 253.5 162 L 253.5 186 Z"/><path d="M 259 162 L 310 162 C 312 162, 313 162.5, 314 163.5 L 343 186 L 259 186 Z"/><path d="M 310.5 162 L 317 186"/><path d="M 90 207.3 C 185 205.5, 330 205.5, 450 207.8"/><circle cx="181.5" cy="238.5" r="23.5"/><circle cx="181.5" cy="238.5" r="6.5"/><circle cx="407.5" cy="238.5" r="23.5"/><circle cx="407.5" cy="238.5" r="6.5"/></g></svg><div class="in"><span class="yr"><span>1965</span><svg class="emb" viewBox="40 40 1120 1120" aria-hidden="true"><circle cx="600" cy="600" r="560" fill="#ff0000"/>
-  <circle cx="600" cy="600" r="535" fill="none" stroke="#b30000" stroke-width="5"/>
-  <circle cx="600" cy="600" r="522" fill="none" stroke="#ff5a5a" stroke-width="3" opacity=".6"/>
-  <path fill="#0f2340" transform="translate(97.2 413.3) scale(0.8450)" d="M240 56 L1126 47 Q1144 47 1130 57 L870 197 Q819 223 785 267 L586 524 Q572 546 561 522 L468 274 Q452 242 420 236 L232 202 C190 195 150 198 115 214 C90 225 72 236 60 237 Q47 237 53 217 C70 170 105 108 150 74 C175 60 205 56 240 56 Z"/></svg></span><h1>Skylark<br> Shop Manual</h1></div>
-</header>
-<nav class="tabs" role="tablist" aria-label="Sections">
+<header class="mast">
+  <div class="brand"><img src="bird-icon.svg" alt="" width="46" height="46">Buick Skylark</div>
+  <nav class="tabs" role="tablist" aria-label="Sections">
   <button class="tab" role="tab" data-v="search" aria-selected="true"><i><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></i>Search</button>
   <button class="tab" role="tab" data-v="browse" aria-selected="false"><i><svg viewBox="0 0 24 24"><path d="M4 19.5V5a2 2 0 0 1 2-2h14v15H6.5A2.5 2.5 0 0 0 4 20.5 2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></i>Browse</button>
   <button class="tab" role="tab" data-v="specs" aria-selected="false"><i><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3 17.8V21h3.2l6.3-6.3a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.5-.6-.6-2.5z"/></svg></i>Specs</button>
 </nav>
+</header>
 <main>
 
 <style>
 .field{display:flex;align-items:center;gap:6px;background:var(--card);border:2px solid transparent;border-radius:var(--r);padding:6px 6px 6px 14px}
 .field>svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round}
 .field input{flex:1;min-width:0;height:48px;border:0;background:none;padding:0 4px;font-size:17px;outline:none}
-.field:focus-within{border-color:var(--red)}
+.field:focus-within{border-color:var(--primary)}
 .mic{width:48px;height:48px;border-radius:var(--rs);display:grid;place-items:center;flex:none;background:var(--ink);color:#fff}
 .mic[hidden]{display:none}.mic svg{width:22px;height:22px}
 .mic.x{background:var(--soft);color:var(--ink)}
 .mic.on{animation:pulse 1.2s infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--ink) 25%,transparent)}}
 #q::-webkit-search-cancel-button{display:none}#q:placeholder-shown~#sclear{display:none}
-.seg{display:flex;background:var(--soft);border-radius:18px;padding:4px;margin:14px 0 4px}
-.seg .chip{flex:1;background:none;color:var(--mute);border-radius:10px;min-height:42px;padding:6px 4px;font-weight:600}
-.seg .chip{border-radius:14px}.seg .chip[aria-pressed=true]{background:var(--tile);color:var(--tileink)}
-.status{color:var(--mute);font-size:14px;margin:10px 2px}
-.sec{font-size:19px;margin:22px 0 10px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-#sugg .chip{white-space:nowrap}
-.offc{background:var(--card);border-radius:var(--r);padding:16px 16px 14px}
+.offc{background:var(--soft);border-radius:var(--r);padding:16px 16px 14px}
 .offc p{margin:0 0 4px;line-height:1.45}
-.bar{height:10px;background:var(--bg);border-radius:99px;overflow:hidden;margin:12px 0 2px}.bar[hidden]{display:none}
-.bar i{display:block;height:100%;width:0;background:var(--red);border-radius:99px;transition:width .3s}
+.bar{height:10px;background:var(--bg);border-radius:2px;overflow:hidden;margin:12px 0 2px}.bar[hidden]{display:none}
+.bar i{display:block;height:100%;width:0;background:var(--primary);border-radius:2px;transition:width .3s}
 .offc .go{margin-top:12px}.go[hidden],.lk[hidden]{display:none}
-.lk{display:block;margin:6px auto 0;min-height:44px;padding:0 12px;color:var(--redtext);font-weight:600;font-size:15px}
-.net{position:fixed;z-index:11;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 24px);background:var(--tile);color:var(--tileink);border-radius:99px;padding:9px 16px;font-size:14px;font-weight:600;line-height:1.3;text-align:center}
+.lk{display:block;margin:6px auto 0;min-height:44px;padding:0 12px;color:var(--active);font-weight:600;font-size:15px}
+.net{position:fixed;z-index:11;left:50%;transform:translateX(-50%);bottom:calc(80px + env(safe-area-inset-bottom));width:max-content;max-width:calc(100vw - 24px);background:var(--tile);color:var(--tileink);border-radius:2px;padding:9px 16px;font-size:14px;font-weight:600;line-height:1.3;text-align:center}
 .net[hidden]{display:none}
 .viewer:not([hidden])~.net{display:none}
-@media(max-width:420px){#sugg{gap:8px 6px}#sugg .chip{padding:8px 13px}}
+
 </style>
 <section class="view" id="v-search">
-  <form class="field" id="sform" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search every page" autocomplete="off" aria-label="Search the manuals"><button type="button" class="mic x" id="sclear" aria-label="Clear search" title="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="mic" id="smic" hidden aria-label="Search by voice" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></form>
-  <div class="seg" id="bookf" role="group" aria-label="Which manual">
-    <button class="chip" data-b="all" aria-pressed="true">Both</button>
+  <div class="hero">
+    <div class="intro">
+      <h1><span>1965 Buick Skylark</span>Shop Manual</h1>
+      <div class="drawing"><svg class="car" viewBox="0 0 396 118" aria-hidden="true"><g transform="translate(-72 -150)"><path d="M 79 200 C 79.5 195.5, 82 193.2, 90 192.2 C 120 189.2, 150 187.5, 175 186 C 187 185.2, 200 167, 215 161.5 C 222 158.5, 228 158, 240 158 L 307 158 C 313 158, 316 159, 319 161.5 L 346 183 C 348 185, 350 185.5, 354 185.5 C 390 186, 418 188, 438 191.8 C 452 194.6, 460 199.5, 462.3 208 L 463 224 C 463 229, 460 232, 455 232 L 435 232 C 430 220, 421 214, 407 214 C 392 214, 382 218, 375 226 C 370.6 231, 366.5 235.5, 363 239 L 214 239 C 210 224, 200 215, 183 215 C 163 215, 149 223, 141 232 C 125 232, 105 230.8, 92 229.3 C 85 228.4, 80.5 226, 79.6 220 Z"/><path d="M 217 186 L 236 163.5 C 237 162.5, 238 162, 240 162 L 253.5 162 L 253.5 186 Z"/><path d="M 259 162 L 310 162 C 312 162, 313 162.5, 314 163.5 L 343 186 L 259 186 Z"/><path d="M 310.5 162 L 317 186"/><path d="M 90 207.3 C 185 205.5, 330 205.5, 450 207.8"/><circle cx="181.5" cy="238.5" r="23.5"/><circle cx="181.5" cy="238.5" r="6.5"/><circle class="hub-dot" cx="181.5" cy="238.5" r="2.7" fill="black" stroke="none"/><image class="hub-bird" href="bird-icon.svg" x="173.5" y="230.5" width="16" height="16"/><circle cx="407.5" cy="238.5" r="23.5"/><circle cx="407.5" cy="238.5" r="6.5"/><circle class="hub-dot" cx="407.5" cy="238.5" r="2.7" fill="black" stroke="none"/><image class="hub-bird" href="bird-icon.svg" x="399.5" y="230.5" width="16" height="16"/></g></svg></div>
+    </div>
+    <form class="field" id="sform" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search every page" autocomplete="off" aria-label="Search the manuals"><button type="button" class="mic x" id="sclear" aria-label="Clear search" title="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="mic" id="smic" hidden aria-label="Search by voice" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="submit" aria-label="Search" type="submit">Search<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></form>
+  </div>
+  <div class="filters"><div class="seg" id="bookf" role="group" aria-label="Which manual">
+    <button class="chip" data-b="all" aria-pressed="true">Both manuals</button>
     <button class="chip" data-b="c" aria-pressed="false">Chassis</button>
     <button class="chip" data-b="b" aria-pressed="false">Body</button>
   </div>
-  <p class="status" id="sstat">Loading the manuals…</p>
+  <p class="status" id="sstat" role="status">Loading the manuals…</p></div>
   <ul class="res" id="results"></ul>
   <div class="empty" id="sempty">
     <h2 class="sec">Common lookups</h2>
@@ -175,7 +132,7 @@ details[open] summary{background:var(--soft)}
 .plist{list-style:none;margin:0;padding:4px 0 8px}
 .plist button{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;padding:12px 16px 12px 86px;min-height:48px}
 .plist button:active{background:var(--soft)}
-.plist b{font-weight:700;min-width:52px;white-space:nowrap;color:var(--redtext)}
+.plist b{font-weight:700;min-width:52px;white-space:nowrap;color:var(--active)}
 </style>
 <section class="view" id="v-browse" hidden>
   <h2 class="vh">Browse</h2>
@@ -193,7 +150,7 @@ details[open] summary{background:var(--soft)}
 .spec{background:var(--card);border:0;border-radius:var(--r);overflow:hidden;margin:0 0 16px;scroll-margin-top:66px}
 .spec .t{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 6px}
 .spec h2{margin:0;font-size:19px;line-height:1.2}
-.pref{flex:none;min-height:40px;padding:6px 14px;border-radius:99px;background:var(--bg);color:var(--redtext);font-weight:600;font-size:14px;white-space:nowrap}
+.pref{flex:none;min-height:40px;padding:6px 14px;border-radius:2px;background:var(--bg);color:var(--active);font-weight:600;font-size:14px;white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{padding:10px 16px;text-align:left;vertical-align:top}
 td{border-top:1px solid var(--line)}
@@ -213,7 +170,7 @@ td.v{text-align:right;white-space:nowrap;font-weight:650;font-variant-numeric:ta
 </section>
 
 <style>
-.go{width:100%;height:54px;margin-top:14px;border-radius:99px;background:var(--red);color:var(--redink);font-weight:700;font-size:17px;}
+.go{width:100%;height:54px;margin-top:14px;border-radius:2px;background:var(--primary);color:#fff;font-weight:700;font-size:17px;}
 .go:disabled{opacity:.5}
 .ans{background:var(--card);border:0;border-radius:var(--r);padding:16px 18px;margin-top:16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
 .ans:empty{display:none}
@@ -228,13 +185,13 @@ td.v{text-align:right;white-space:nowrap;font-weight:650;font-variant-numeric:ta
 .vbar{display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top));background:var(--card);border-bottom:1px solid var(--line)}
 .vbar .lbl{font-size:20px;font-weight:700;margin-right:auto;line-height:1.1;padding-left:4px}
 .vbar .lbl small{display:block;font-size:12.5px;font-weight:500;color:var(--mute)}
-.ib{min-width:48px;height:48px;border-radius:14px;background:var(--soft);font-size:15px;font-weight:600;padding:0 12px;display:inline-grid;place-items:center}
+.ib{min-width:48px;height:48px;border-radius:2px;background:var(--soft);font-size:15px;font-weight:600;padding:0 12px;display:inline-grid;place-items:center}
 .ib[aria-pressed=true]{background:var(--tile);color:var(--tileink)}
 .ib:disabled{opacity:.4}
 #vclose{background:none}
 .ib svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .vfoot .ib{display:inline-flex;gap:6px;align-items:center;justify-content:center}.vfoot .ib svg{width:18px;height:18px}
-.vbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#e9e8ec}
+.vbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;background:#ebebeb}
 .vbody img{display:block;width:100%;max-width:935px;height:auto;margin:0 auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18)}
 .vbody.z img{width:200%;max-width:1870px}
 .vtext{white-space:pre-wrap;padding:16px;font-size:15px;max-width:760px;margin:0 auto;color:var(--ink);overflow-wrap:anywhere}
