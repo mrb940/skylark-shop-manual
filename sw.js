@@ -1,6 +1,6 @@
 // Keeps the app shell (page, icons, fonts) on the phone so it opens with no signal.
 // The manual text and page scans are kept in IndexedDB by index.html itself.
-const V='shell-16';
+const V='shell-17';
 const SHELL=['./','index.html','manual.css','manifest.webmanifest','bird-icon.svg','bird-icon-64.png','bird-icon-180.png','bird-icon-192.png','bird-icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=='fonts').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});

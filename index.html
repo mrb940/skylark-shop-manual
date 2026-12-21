@@ -100,7 +100,7 @@ mark{background:var(--hl);color:inherit;padding:0 1px;border-radius:2px}
     </div>
     <form class="field" id="sform" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search every page" autocomplete="off" aria-label="Search the manuals"><button type="button" class="mic x" id="sclear" aria-label="Clear search" title="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="mic" id="smic" hidden aria-label="Search by voice" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button class="submit" aria-label="Search" type="submit">Search<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button></form>
   </div>
-  <div class="filters"><div class="seg" id="bookf" role="group" aria-label="Which manual">
+  <div class="filters"><div class="seg" id="bookf" role="group" aria-label="Search in">
     <button class="chip" data-b="all" aria-pressed="true">Both manuals</button>
     <button class="chip" data-b="c" aria-pressed="false">Chassis</button>
     <button class="chip" data-b="b" aria-pressed="false">Body</button>
@@ -289,17 +289,33 @@ function snippet(p,T){const t=p.t,lt=p.lt;let at=-1;for(const w of T){const i=lt
  if(at<0)return esc(gname(p));const s=Math.max(0,at-70),e=Math.min(t.length,at+130);
  let x=esc((s?'…':'')+t.slice(s,e).replace(/\s+/g,' ')+(e<t.length?'…':''));
  for(const w of T.filter(w=>w.length>2))x=x.replace(new RegExp('('+w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<mark>$1</mark>');return x}
-function runSearch(){const q=$('#q').value.trim();
- if(!D)return;if(!q){$('#results').innerHTML='';$('#sempty').hidden=false;$('#sstat').textContent=`${P.length} pages ready to search.`;lists();return}
+const scopes={all:'both manuals',c:'Chassis',b:'Body'};
+function runSearch(){const q=$('#q').value.trim(),scope=scopes[book];
+ if(!D)return;if(!q){$('#results').innerHTML='';$('#sempty').hidden=false;
+ const count=book==='all'?P.length:P.filter(p=>p.b===book).length;
+ $('#sstat').textContent=`Searching ${count} pages in ${scope}.`;lists();return}
  $('#sempty').hidden=true;const R=search(q);
- $('#sstat').textContent=R.length?`Best matches for “${q}”, most useful first`:`No pages mention “${q}”. Try a shorter word, or the part’s name as the manual says it.`;
+ $('#sstat').textContent=R.length?`Best matches in ${scope} for “${q}”`:`No matches in ${scope} for “${q}”. ${book==='all'?'Try a shorter search.':'Try Both manuals.'}`;
  $('#results').innerHTML=R.map(p=>row(p,snippet(p,p._T))).join('')}
 let st;$('#q').addEventListener('input',()=>{clearTimeout(st);st=setTimeout(runSearch,180)});
 $('#sclear').onclick=()=>{clearTimeout(st);base='';$('#q').value='';runSearch();$('#q').focus()};
 $('#sform').addEventListener('submit',e=>{e.preventDefault();runSearch();$('#q').blur()});
-$('#bookf').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;book=b.dataset.b;$$('#bookf .chip').forEach(c=>c.setAttribute('aria-pressed',c===b));runSearch()};
-const SUGG=['ignition timing','bleeding brakes','carburetor adjustment','door window glass','convertible top','oil pump','water pump','band adjustment','wheel alignment','headlight aim','heater core','quarter window'];
-$('#sugg').innerHTML=SUGG.map(s=>`<button class="chip" data-s="${esc(s)}">${esc(s[0].toUpperCase()+s.slice(1))}</button>`).join('');
+const SUGG={
+ all:['ignition timing','bleeding brakes','carburetor adjustment','door window glass','convertible top','oil pump','water pump','band adjustment','wheel alignment','headlight aim','heater core','quarter window'],
+ c:['ignition timing','bleeding brakes','carburetor adjustment','spark plug','steering gear','oil pump','water pump','band adjustment','wheel alignment','headlight aim','heater core','rear axle'],
+ b:['door window glass','convertible top','quarter window','windshield','door hinge','door lock','seat adjuster','rear seat','headlining','weatherstrip','compartment lid','door trim']
+};
+function selectManual(key){
+ book=key;
+ $$('#bookf .chip').forEach(c=>c.setAttribute('aria-pressed',c.dataset.b===book));
+ const label='Search '+scopes[book];
+ $('#q').placeholder=label;
+ $('#q').setAttribute('aria-label',label);
+ $('#sugg').innerHTML=SUGG[book].map(s=>`<button class="chip" data-s="${esc(s)}">${esc(s[0].toUpperCase()+s.slice(1))}</button>`).join('');
+ runSearch();
+}
+$('#bookf').onclick=e=>{const b=e.target.closest('[data-b]');if(b)selectManual(b.dataset.b)};
+selectManual('all');
 $('#sugg').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;$('#q').value=b.dataset.s;runSearch()};
 function lists(){const sv=store.get('saved',[]).filter(i=>byId[i]),rc=store.get('recent',[]).filter(i=>byId[i]);
  $('#saved').innerHTML=sv.length?sv.map(i=>row(byId[i])).join(''):'<li class="note">Tap Save on any page to keep it here.</li>';
